@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <!-- Yeşil zemin -->
+  <rect width="640" height="480" fill="#006c35"></rect>
+
+  <!-- Kelime-i şehadet (basitleştirilmiş metin) -->
+  <text x="50%" y="40%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-size="40" font-family="Tahoma, Arial, sans-serif">
+    لا إله إلا الله محمد رسول الله
+  </text>
+
+  <!-- Kılıç (beyaz yatay çizgi, soldan sağa) -->
+  <rect x="180" y="310" width="280" height="10" fill="#ffffff" rx="5"></rect>
+
+  <!-- Kılıcın sap tarafını biraz inceltmek için küçük yeşil yuvarlak -->
+  <circle cx="190" cy="315" r="7" fill="#006c35"></circle>
+</svg>
