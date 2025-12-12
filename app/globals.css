@@ -45,7 +45,7 @@ body {
   transition: opacity 1s linear;
 }
 
-/* === 3'lü SLIDER ANİMASYONU === */
+/* === 2 li SLIDER ANİMASYONU === */
 
 .slider-fade {
   position: absolute;
@@ -83,6 +83,83 @@ body {
 @keyframes fade2 {
   0%, 45% { opacity: 0; }
   50%, 100% { opacity: 1; }
+}
+
+/* -------------------------------------------------- */
+/* YAZILAR İÇİN SOL TARAFTAN GİRİŞ ANİMASYONU (NEW)   */
+/* -------------------------------------------------- */
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SLIDER 1 YAZISI SADECE 1. SLAYTTA GÖRÜNSÜN VE HER DÖNGÜDE TEKRAR SOLDAN GELSİN */
+.slider1-text {
+  animation: slider1Timing 10s linear infinite;
+}
+
+@keyframes slider1Timing {
+  0% {
+    opacity: 0;
+    transform: translateX(-80px); /* görünmez + solda bekle */
+  }
+  5% {
+    opacity: 1;
+    transform: translateX(0);     /* 0–5% arası soldan gelsin */
+  }
+  45% {
+    opacity: 1;
+    transform: translateX(0);     /* slider1 görünürken sabit kalsın */
+  }
+  50% {
+    opacity: 0;
+    transform: translateX(0);     /* slider2 devreye girince kaybolsun */
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0);     /* döngü bitene kadar kapalı */
+  }
+}
+
+
+.slider2-text {
+  animation: slider2Timing 10s linear infinite;
+}
+
+@keyframes slider2Timing {
+  0%, 49% {
+    opacity: 0;
+    transform: translateY(-60px);  /* Yukarıda bekle */
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-60px);  /* Göründüğü anda hâlâ yukarıda */
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(0);      /* Burada aşağı iner */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);      /* Slider bitene kadar yerinde kalır */
+  }
 }
 
 

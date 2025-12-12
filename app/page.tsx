@@ -20,14 +20,57 @@ export default function HomePage() {
 
       {/* HERO SLIDER */}
 <section className="relative h-[450px] md:h-[650px] lg:h-[800px] w-full overflow-hidden">
-{/* SLIDER VİDEOLARI */}
-        <video
-          src="/slider1.mp4"
-          autoPlay
-          loop
-          muted
-          className="slider-fade slider1 absolute inset-0 w-full h-full object-cover brightness-[1.15] contrast-[1.2]"
-        />
+{/* SLIDER */}
+      {/* SLIDER 1 (PNG) */}
+<img
+  src="/slider1.png"
+  className="slider-fade slider1 absolute inset-0 w-full h-full object-cover brightness-[1.15] contrast-[1.2]"
+/>
+
+{/* SLIDER 1 YAZILAR */}
+<div
+  className="
+    absolute inset-0 
+    flex flex-col items-start justify-center 
+    pl-10 md:pl-20
+    slider1-text
+    z-[25]
+  "
+>
+  <h2
+    className="
+      text-4xl md:text-6xl font-extrabold text-white
+      [text-shadow:_-2px_-2px_0_black,_2px_-2px_0_black,_-2px_2px_0_black,_2px_2px_0_black]
+    "
+  >
+    YERLİ ÜRETİM
+  </h2>
+
+  <p
+    className="
+      mt-4 text-4xl md:text-6xl font-semibold text-white
+      [text-shadow:_-2px_-2px_0_black,_2px_-2px_0_black,_-2px_2px_0_black,_2px_2px_0_black]
+    "
+  >
+    MAKSİMUM GÜVENLİK
+  </p>
+</div>
+
+
+{/* SLIDER 2 YAZILAR */}
+<div
+  className="absolute inset-0 flex items-start justify-center text-center px-10 pointer-events-none z-[30] slider2-text pt-[150px]"
+>
+  <p
+    className="text-white text-lg md:text-2xl font-semibold leading-relaxed max-w-3xl slideDownReal 
+    [text-shadow:0_0_10px_rgba(0,0,0,0.8),0_0_20px_rgba(0,0,0,0.6),0_3px_12px_rgba(0,0,0,0.7)]"
+  >
+    Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz. <br />
+    Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
+  </p>
+</div>
+
+
 
         <video
           src="/slider2.mp4"
