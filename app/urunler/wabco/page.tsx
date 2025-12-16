@@ -25,7 +25,7 @@ export default function WabcoPage() {
 
   {/* SLIDER RESİMLERİ */}
   <img
-           src="/slider3.jpeg"
+           src="/slider3.png"
           className="absolute inset-0 w-full h-full object-cover brightness-[1.1]"
         />
 

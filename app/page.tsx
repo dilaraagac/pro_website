@@ -1,6 +1,6 @@
 import { Menu, X } from "lucide-react";
 import ProductSearch from "./components/ProductSearch";
-import { getAllProductImages } from "./lib/getProducts";
+import { getAllProductImages } from "@/lib/getProducts";
 import HomeClient from "./components/HomeClient";
 
 

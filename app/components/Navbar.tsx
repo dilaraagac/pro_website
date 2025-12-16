@@ -1,17 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import useGoogleTranslate from "./useGoogleTranslate";
 import LoginModal from "../components/LoginModal";
 
-
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const [showLogin, setShowLogin] = useState(false); // 🔥 Modal state
+  const [showLogin, setShowLogin] = useState(false);
+  const [user, setUser] = useState<any>(null);
 
   useGoogleTranslate();
+
+  // 🔥 Kullanıcıyı localStorage'dan al
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    }
+  }, []);
+
+  // 🔥 Logout
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    window.location.reload();
+  };
 
   const languages = [
     { code: "tr", label: "Türkçe", flag: "🇹🇷" },
@@ -51,7 +65,6 @@ export default function Navbar() {
 
         {/* DESKTOP MENU */}
         <div className="hidden md:flex items-center gap-6">
-
           {/* MENU LINKS */}
           {[
             { name: "Anasayfa", href: "/" },
@@ -75,17 +88,36 @@ export default function Navbar() {
             </a>
           ))}
 
-          {/* 🔥 DESKTOP → Giriş Yap butonu */}
-          <button
-            onClick={() => setShowLogin(true)}
-            className="
-              px-6 py-3 rounded-xl font-semibold 
-              bg-black text-white shadow-md
-              hover:bg-red-600 transition-all hover:scale-110
-            "
-          >
-            Giriş Yap
-          </button>
+          {/* 🔥 LOGIN / PROFILE (DESKTOP) */}
+          {user ? (
+            <div className="flex items-center gap-3">
+              <div className="px-4 py-2 rounded-xl bg-black text-white font-semibold">
+                👤 {user.name}
+              </div>
+
+              <button
+                onClick={handleLogout}
+                className="
+                  px-4 py-2 rounded-xl font-semibold
+                  bg-red-600 text-white shadow-md
+                  hover:bg-black transition
+                "
+              >
+                Çıkış
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => setShowLogin(true)}
+              className="
+                px-6 py-3 rounded-xl font-semibold 
+                bg-black text-white shadow-md
+                hover:bg-red-600 transition-all hover:scale-110
+              "
+            >
+              Giriş Yap
+            </button>
+          )}
 
           {/* LANGUAGE DROPDOWN */}
           <div className="relative select-none">
@@ -151,7 +183,6 @@ export default function Navbar() {
           "
           >
             <div className="flex flex-col py-4 px-6 space-y-3">
-
               {/* Mobil Menü Linkleri */}
               {[
                 { name: "Anasayfa", href: "/" },
@@ -172,20 +203,39 @@ export default function Navbar() {
                 </a>
               ))}
 
-              {/* 🔥 Mobile → Giriş Yap */}
-              <button
-                onClick={() => {
-                  setShowLogin(true);
-                  setMenuOpen(false);
-                }}
-                className="
-                  py-3 px-4 rounded-lg 
-                  bg-black text-white font-semibold
-                  hover:bg-red-600 transition
-                "
-              >
-                Giriş Yap
-              </button>
+              {/* 🔥 LOGIN / PROFILE (MOBILE) */}
+              {user ? (
+                <>
+                  <div className="py-3 px-4 rounded-lg bg-black text-white font-semibold">
+                    👤 {user.name}
+                  </div>
+
+                  <button
+                    onClick={handleLogout}
+                    className="
+                      py-3 px-4 rounded-lg 
+                      bg-red-600 text-white font-semibold
+                      hover:bg-black transition
+                    "
+                  >
+                    Çıkış
+                  </button>
+                </>
+              ) : (
+                <button
+                  onClick={() => {
+                    setShowLogin(true);
+                    setMenuOpen(false);
+                  }}
+                  className="
+                    py-3 px-4 rounded-lg 
+                    bg-black text-white font-semibold
+                    hover:bg-red-600 transition
+                  "
+                >
+                  Giriş Yap
+                </button>
+              )}
 
               {/* Mobil Dil Menüsü */}
               <div className="border-t pt-4">
@@ -210,7 +260,6 @@ export default function Navbar() {
                   </button>
                 ))}
               </div>
-
             </div>
           </div>
         )}

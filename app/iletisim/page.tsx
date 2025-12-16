@@ -57,7 +57,7 @@ export default function IletisimPage() {
       {/* HERO SLIDER */}
       <section className="relative h-[450px] md:h-[650px] lg:h-[800px] w-full overflow-hidden">
         <img
-          src="/slider3.jpeg"
+          src="/slider3.png"
           className="absolute inset-0 w-full h-full object-cover brightness-[1.1]"
         />
         <div className="absolute inset-0 bg-black/10"></div>

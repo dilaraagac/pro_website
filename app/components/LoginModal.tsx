@@ -18,8 +18,11 @@ export default function LoginModal({ onClose }: { onClose: () => void }) {
   const [regPass2, setRegPass2] = useState("");
   const [regError, setRegError] = useState("");
 
-  // LOGIN VALIDATION
-  const handleLogin = () => {
+  // 🔥 API — LOGIN
+  const handleLogin = async () => {
+    setLoginError("");
+
+    // Frontend ön doğrulama
     if (!loginEmail.includes("@gmail.com")) {
       setLoginError("E-posta '@gmail.com' içermelidir.");
       return;
@@ -29,12 +32,33 @@ export default function LoginModal({ onClose }: { onClose: () => void }) {
       return;
     }
 
-    setLoginError("");
-    alert("Giriş Başarılı!");
-  };
+      // ✅ API isteği (BURASI SORDUĞUN KISIM)
+  const res = await fetch("/api/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: loginEmail,
+      password: loginPass,
+    }),
+  });
 
-  // REGISTER VALIDATION
-  const handleRegister = () => {
+  const data = await res.json();
+
+  if (res.ok) {
+    // ✅ LOGIN BAŞARILI → USER’I KAYDET
+    localStorage.setItem("user", JSON.stringify(data.user));
+
+    onClose();                 // modal kapansın
+    window.location.reload();  // navbar güncellensin
+  } else {
+    setLoginError(data.message || "Giriş hatası");
+  }
+}
+
+  // 🔥 API — REGISTER
+  const handleRegister = async () => {
+    setRegError("");
+
     if (regName.trim() === "") {
       setRegError("Ad soyad boş olamaz.");
       return;
@@ -52,9 +76,27 @@ export default function LoginModal({ onClose }: { onClose: () => void }) {
       return;
     }
 
-    setRegError("");
+    // API isteği
+    const res = await fetch("/api/register", {
+      method: "POST",
+      body: JSON.stringify({
+        name: regName,
+        email: regEmail,
+        password: regPass,
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      setRegError(data.error || "Kayıt hatası");
+      return;
+    }
+
     alert("Hesap oluşturuldu!");
+    onClose();
   };
+  
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[9999] px-4">
@@ -97,7 +139,7 @@ export default function LoginModal({ onClose }: { onClose: () => void }) {
         {tab === "login" && (
           <div className="animate-fade">
 
-            {/* E-posta (gmail zorunlu) */}
+            {/* E-posta */}
             <div className="flex items-center border rounded-lg mb-4">
               <div className="px-3 border-r flex items-center">
                 <Mail size={20} className="text-gray-500" />
@@ -214,5 +256,6 @@ export default function LoginModal({ onClose }: { onClose: () => void }) {
         )}
       </div>
     </div>
+    
   );
 }
