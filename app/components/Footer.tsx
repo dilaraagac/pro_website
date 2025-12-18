@@ -32,6 +32,12 @@ export default function Footer() {
               </a>
             </li>
 
+            <li>
+            <a href="/kurumsal/privacy-policy" className="text-xs text-gray-400 hover:underline">            
+            Gizlilik Politikası
+            </a>
+           </li>
+
           </ul>
         </div>
 
@@ -64,5 +70,7 @@ export default function Footer() {
         © 2025 PRO Brake Caliper — Tüm Hakları Saklıdır.
       </div>
     </footer>
+
+    
   );
 }

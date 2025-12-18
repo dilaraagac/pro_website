@@ -6,23 +6,25 @@ import { X, User, Mail, Lock } from "lucide-react";
 export default function LoginModal({ onClose }: { onClose: () => void }) {
   const [tab, setTab] = useState<"login" | "register">("login");
 
-  // Login state
+  // KVKK
+  const [acceptedPolicy, setAcceptedPolicy] = useState(false);
+
+  // Login
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPass, setLoginPass] = useState("");
   const [loginError, setLoginError] = useState("");
 
-  // Register state
+  // Register
   const [regName, setRegName] = useState("");
   const [regEmail, setRegEmail] = useState("");
   const [regPass, setRegPass] = useState("");
   const [regPass2, setRegPass2] = useState("");
   const [regError, setRegError] = useState("");
 
-  // 🔥 API — LOGIN
+  // LOGIN
   const handleLogin = async () => {
     setLoginError("");
 
-    // Frontend ön doğrulama
     if (!loginEmail.includes("@gmail.com")) {
       setLoginError("E-posta '@gmail.com' içermelidir.");
       return;
@@ -32,34 +34,36 @@ export default function LoginModal({ onClose }: { onClose: () => void }) {
       return;
     }
 
-      // ✅ API isteği (BURASI SORDUĞUN KISIM)
-  const res = await fetch("/api/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      email: loginEmail,
-      password: loginPass,
-    }),
-  });
+    const res = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: loginEmail,
+        password: loginPass,
+      }),
+    });
 
-  const data = await res.json();
+    const data = await res.json();
 
-  if (res.ok) {
-    // ✅ LOGIN BAŞARILI → USER’I KAYDET
-    localStorage.setItem("user", JSON.stringify(data.user));
+    if (res.ok) {
+      localStorage.setItem("user", JSON.stringify(data.user));
+      onClose();
+      window.location.reload();
+    } else {
+      setLoginError(data.message || "Giriş hatası");
+    }
+  };
 
-    onClose();                 // modal kapansın
-    window.location.reload();  // navbar güncellensin
-  } else {
-    setLoginError(data.message || "Giriş hatası");
-  }
-}
-
-  // 🔥 API — REGISTER
+  // REGISTER
   const handleRegister = async () => {
     setRegError("");
 
-    if (regName.trim() === "") {
+    if (!acceptedPolicy) {
+      setRegError("Gizlilik politikasını kabul etmelisiniz.");
+      return;
+    }
+
+    if (!regName.trim()) {
       setRegError("Ad soyad boş olamaz.");
       return;
     }
@@ -76,13 +80,14 @@ export default function LoginModal({ onClose }: { onClose: () => void }) {
       return;
     }
 
-    // API isteği
     const res = await fetch("/api/register", {
       method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         name: regName,
         email: regEmail,
         password: regPass,
+        acceptedPolicy: true,
       }),
     });
 
@@ -96,12 +101,20 @@ export default function LoginModal({ onClose }: { onClose: () => void }) {
     alert("Hesap oluşturuldu!");
     onClose();
   };
-  
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[9999] px-4">
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-md p-8 relative animate-slideDown">
-
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-9999 px-4">
+      <div
+        className="
+          bg-white
+          rounded-2xl
+          shadow-[0_20px_60px_rgba(0,0,0,0.25)]
+          w-full max-w-md
+          p-8
+          relative
+          animate-slideDown
+        "
+      >
         {/* Kapat */}
         <button
           onClick={onClose}
@@ -110,152 +123,184 @@ export default function LoginModal({ onClose }: { onClose: () => void }) {
           <X size={22} />
         </button>
 
-        {/* Sekmeler */}
+        {/* Tabs */}
         <div className="flex w-full mb-6 border-b">
           <button
             onClick={() => setTab("login")}
-            className={`
-              flex-1 text-center py-3 font-semibold border-b-4 
-              transition 
-              ${tab === "login" ? "border-red-600 text-red-600" : "border-transparent text-gray-500"}
-            `}
+            className={`flex-1 py-3 font-semibold border-b-4 transition
+              ${
+                tab === "login"
+                  ? "border-red-600 text-red-600"
+                  : "border-transparent text-gray-500"
+              }`}
           >
             Giriş Yap
           </button>
-
           <button
             onClick={() => setTab("register")}
-            className={`
-              flex-1 text-center py-3 font-semibold border-b-4 
-              transition 
-              ${tab === "register" ? "border-red-600 text-red-600" : "border-transparent text-gray-500"}
-            `}
+            className={`flex-1 py-3 font-semibold border-b-4 transition
+              ${
+                tab === "register"
+                  ? "border-red-600 text-red-600"
+                  : "border-transparent text-gray-500"
+              }`}
           >
             Hesap Oluştur
           </button>
         </div>
 
-        {/* -------- Giriş Yap -------- */}
+        {/* LOGIN */}
         {tab === "login" && (
-          <div className="animate-fade">
+          <>
+            <Input
+              icon={<Mail size={20} />}
+              value={loginEmail}
+              onChange={setLoginEmail}
+              placeholder="E-posta (@gmail.com)"
+            />
+            <Input
+              icon={<Lock size={20} />}
+              type="password"
+              value={loginPass}
+              onChange={setLoginPass}
+              placeholder="Şifre"
+            />
 
-            {/* E-posta */}
-            <div className="flex items-center border rounded-lg mb-4">
-              <div className="px-3 border-r flex items-center">
-                <Mail size={20} className="text-gray-500" />
-              </div>
-              <input
-                type="email"
-                placeholder="E-posta (@gmail.com)"
-                value={loginEmail}
-                onChange={(e) => setLoginEmail(e.target.value)}
-                className="w-full px-4 py-3 text-lg text-gray-800 placeholder-gray-400 outline-none"
-              />
-            </div>
-
-            {/* Şifre */}
-            <div className="flex items-center border rounded-lg mb-4">
-              <div className="px-3 border-r flex items-center">
-                <Lock size={20} className="text-gray-500" />
-              </div>
-              <input
-                type="password"
-                placeholder="Şifre (min 6 karakter)"
-                value={loginPass}
-                onChange={(e) => setLoginPass(e.target.value)}
-                className="w-full px-4 py-3 text-lg text-gray-800 placeholder-gray-400 outline-none"
-              />
-            </div>
-
-            {/* Hata */}
             {loginError && (
-              <p className="text-red-600 mb-4 text-sm">{loginError}</p>
+              <p className="text-red-600 text-sm mb-3">{loginError}</p>
             )}
 
-            <button
-              onClick={handleLogin}
-              className="w-full bg-red-600 text-white font-semibold py-3 rounded-lg hover:bg-black transition text-lg"
-            >
+            <PrimaryButton onClick={handleLogin}>
               Giriş Yap
-            </button>
-          </div>
+            </PrimaryButton>
+          </>
         )}
 
-        {/* -------- Hesap Oluştur -------- */}
+        {/* REGISTER */}
         {tab === "register" && (
-          <div className="animate-fade">
+          <>
+            <Input
+              icon={<User size={20} />}
+              value={regName}
+              onChange={setRegName}
+              placeholder="Ad Soyad"
+            />
+            <Input
+              icon={<Mail size={20} />}
+              value={regEmail}
+              onChange={setRegEmail}
+              placeholder="E-posta (@gmail.com)"
+            />
+            <Input
+              icon={<Lock size={20} />}
+              type="password"
+              value={regPass}
+              onChange={setRegPass}
+              placeholder="Şifre"
+            />
+            <Input
+              icon={<Lock size={20} />}
+              type="password"
+              value={regPass2}
+              onChange={setRegPass2}
+              placeholder="Şifre tekrar"
+            />
 
-            {/* Ad soyad */}
-            <div className="flex items-center border rounded-lg mb-4">
-              <div className="px-3 border-r flex items-center">
-                <User size={20} className="text-gray-500" />
-              </div>
+            {/* KVKK */}
+            <label className="flex items-center gap-2 text-sm text-gray-700 mt-2 mb-4">
               <input
-                type="text"
-                placeholder="Ad Soyad"
-                value={regName}
-                onChange={(e) => setRegName(e.target.value)}
-                className="w-full px-4 py-3 text-lg text-gray-800 placeholder-gray-400 outline-none"
+                type="checkbox"
+                checked={acceptedPolicy}
+                onChange={(e) => setAcceptedPolicy(e.target.checked)}
               />
-            </div>
+              <span>
+                Gizlilik Politikası’nı kabul ediyorum (
+                <a
+                  href="/kurumsal/privacy-policy"
+                  target="_blank"
+                  className="text-red-600 font-medium hover:underline"
+                >
+                  oku
+                </a>
+                )
+              </span>
+            </label>
 
-            {/* E-posta */}
-            <div className="flex items-center border rounded-lg mb-4">
-              <div className="px-3 border-r flex items-center">
-                <Mail size={20} className="text-gray-500" />
-              </div>
-              <input
-                type="email"
-                placeholder="E-posta (@gmail.com)"
-                value={regEmail}
-                onChange={(e) => setRegEmail(e.target.value)}
-                className="w-full px-4 py-3 text-lg text-gray-800 placeholder-gray-400 outline-none"
-              />
-            </div>
-
-            {/* Şifre */}
-            <div className="flex items-center border rounded-lg mb-4">
-              <div className="px-3 border-r flex items-center">
-                <Lock size={20} className="text-gray-500" />
-              </div>
-              <input
-                type="password"
-                placeholder="Şifre (min 6 karakter)"
-                value={regPass}
-                onChange={(e) => setRegPass(e.target.value)}
-                className="w-full px-4 py-3 text-lg text-gray-800 placeholder-gray-400 outline-none"
-              />
-            </div>
-
-            {/* Şifre tekrar */}
-            <div className="flex items-center border rounded-lg mb-4">
-              <div className="px-3 border-r flex items-center">
-                <Lock size={20} className="text-gray-500" />
-              </div>
-              <input
-                type="password"
-                placeholder="Şifre tekrar"
-                value={regPass2}
-                onChange={(e) => setRegPass2(e.target.value)}
-                className="w-full px-4 py-3 text-lg text-gray-800 placeholder-gray-400 outline-none"
-              />
-            </div>
-
-            {/* Hata */}
             {regError && (
-              <p className="text-red-600 mb-4 text-sm">{regError}</p>
+              <p className="text-red-600 text-sm mb-3">{regError}</p>
             )}
 
-            <button
+            <PrimaryButton
               onClick={handleRegister}
-              className="w-full bg-red-600 text-white font-semibold py-3 rounded-lg hover:bg-black transition text-lg"
+              disabled={!acceptedPolicy}
             >
               Hesap Oluştur
-            </button>
-          </div>
+            </PrimaryButton>
+          </>
         )}
       </div>
     </div>
-    
+  );
+}
+
+/* ---------- Reusable Components ---------- */
+
+function Input({
+  icon,
+  value,
+  onChange,
+  placeholder,
+  type = "text",
+}: any) {
+  return (
+    <div
+      className="
+        flex items-center
+        border border-gray-300
+        rounded-lg mb-4
+        focus-within:border-red-600
+        focus-within:ring-1 focus-within:ring-red-600
+        transition
+      "
+    >
+      <div className="px-3 border-r text-gray-600">{icon}</div>
+      <input
+        type={type}
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => onChange(e.target.value)}
+        className="
+          w-full px-4 py-3
+          text-[15px] font-medium text-gray-900
+          placeholder:text-gray-400
+          outline-none
+          bg-white
+        "
+      />
+    </div>
+  );
+}
+
+function PrimaryButton({
+  children,
+  onClick,
+  disabled,
+}: any) {
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      className={`
+        w-full py-3 rounded-lg
+        text-white text-lg font-semibold
+        bg-gradient-to-r from-red-600 to-red-700
+        hover:from-red-700 hover:to-red-800
+        shadow-lg shadow-red-600/30
+        transition-all duration-200
+        ${disabled && "opacity-50 cursor-not-allowed"}
+      `}
+    >
+      {children}
+    </button>
   );
 }

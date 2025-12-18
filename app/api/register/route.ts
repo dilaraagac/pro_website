@@ -6,7 +6,16 @@ const prisma = new PrismaClient();
 
 export async function POST(req: Request) {
   try {
-    const { name, email, password } = await req.json();
+    // 🔽 acceptedPolicy'yi body'den alıyoruz
+    const { name, email, password, acceptedPolicy } = await req.json();
+
+    // 🔴 KVKK ZORUNLU KONTROL
+    if (!acceptedPolicy) {
+      return NextResponse.json(
+        { error: "Gizlilik politikası kabul edilmelidir." },
+        { status: 400 }
+      );
+    }
 
     if (!name || !email || !password) {
       return NextResponse.json(
