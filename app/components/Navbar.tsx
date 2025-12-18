@@ -48,16 +48,17 @@ export default function Navbar() {
       {showLogin && <LoginModal onClose={() => setShowLogin(false)} />}
 
       <nav
-        className="
-        fixed top-0 left-0 w-full z-50 
-        bg-white/80 backdrop-blur-md shadow-md 
-        px-16 py-4 flex items-center justify-between
-      "
-      >
+  className="
+    fixed top-0 left-0 w-full z-50 
+    bg-white/80 backdrop-blur-md shadow-md 
+    px-16 h-24 flex items-center justify-between
+     "
+     >
+
         {/* LOGO */}
         <img
-          src="/logo.png"
-          className="h-16 ml-4 hover:scale-105 transition-transform duration-300 cursor-pointer"
+        src="/logo.png"
+        className="h-full max-h-24 ml-4 object-contain hover:scale-105 transition-transform duration-300 cursor-pointer"
         />
 
         {/* Hidden Google Translate */}

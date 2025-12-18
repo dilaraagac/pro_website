@@ -23,11 +23,13 @@ export default function HomePage() {
 {/* SLIDER */}
       {/* SLIDER 1 (PNG) */}
 <img
-  src="/slider1.png"
+  src="/slider1.jpeg"
   className="slider-fade slider1 absolute inset-0 w-full h-full object-cover brightness-[1.15] contrast-[1.2]"
 />
 
-{/* SLIDER 1 YAZILAR */}
+{/*
+SLIDER1- YAZILAR
+
 <div
   className="
     absolute inset-0 
@@ -55,7 +57,7 @@ export default function HomePage() {
     MAKSİMUM GÜVENLİK
   </p>
 </div>
-
+*/}
 
 {/* SLIDER 2 YAZILAR */}
 <div
@@ -269,16 +271,20 @@ export default function HomePage() {
         />
 
         {/* ÜRÜN GÖRSELİ (PARLAK + NET + GLOW) */}
-        <img
-          src={item.img}
-          className="
-            relative z-10 w-56 h-48 object-contain
-            brightness-125 contrast-125
-            drop-shadow-[0_0_18px_rgba(255,255,255,0.45)]
-            transition duration-300
-            group-hover:scale-110
-          "
-        />
+      <div className="relative z-10 w-56 h-40 flex items-center justify-center">
+  <img
+    src={item.img}
+    className="
+      max-w-full max-h-full object-contain
+      brightness-125 contrast-125
+      drop-shadow-[0_0_18px_rgba(255,255,255,0.45)]
+      transition duration-300
+      group-hover:scale-110
+    "
+  />
+</div>
+
+
 
         {/* ÜRÜN BAŞLIĞI */}
         <h3

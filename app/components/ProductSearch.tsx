@@ -5,9 +5,12 @@ import { useState } from "react";
 export default function ProductSearch({ images }: { images: string[] }) {
   const [search, setSearch] = useState("");
 
-  const filtered = images.filter((item) =>
+  const filtered = images.filter(
+  (item) =>
+    !item.toLowerCase().includes("slider3") && // ❌ slider3.png hariç
     item.toLowerCase().includes(search.toLowerCase())
-  );
+);
+
 
   const cleanName = (path: string) =>
     path.split("/").pop()?.replace(".png", "") || path;
