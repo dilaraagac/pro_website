@@ -48,9 +48,6 @@ export default function KnorBremsePage() {
 
   <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
     {[
-      "/knorbremse/D142-OEM.png",
-      "/knorbremse/D143-OEM.png",
-      "/knorbremse/D144-OEM.png",
       "/knorbremse/G251-1-L.png",
       "/knorbremse/G251-R-OEM.png",
       "/knorbremse/G252-1-L-OEM.png",
@@ -70,6 +67,9 @@ export default function KnorBremsePage() {
       "/knorbremse/K268-OEM-108006K50.png",
       "/knorbremse/K269-OEM-K000026.png",
       "/knorbremse/K275-OEM-K001105-K000546-K002979-II40022F0061.png",
+      "/knorbremse/D142-OEM.png",
+      "/knorbremse/D143-OEM.png",
+      "/knorbremse/D144-OEM.png",
      
     ].map((src, index) => (
       <div

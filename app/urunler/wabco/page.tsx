@@ -48,6 +48,13 @@ export default function WabcoPage() {
   <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
     {[
       
+      "/wabco/G254-L-OEM.png",
+      "/wabco/G254-R-OEM.png",
+      "/wabco/G256-L-OEM-K0015378.png",
+      "/wabco/G256-R-OEM-K046764K50.png",
+      "/wabco/G257-L-OEM.png",
+      "/wabco/G257-R-OEM.png",
+      "/wabco/G-P-254-1-OEM.png",
       "/wabco/K255-L-OEM.png",
       "/wabco/K255-OEM.png",
       "/wabco/K257-L-OEM.png",
@@ -72,13 +79,7 @@ export default function WabcoPage() {
       "/wabco/P205-R-OEM.png",
       "/wabco/P206-L-OEM-6401759512-L-6401759402-L.png",
       "/wabco/P206-OEM-6401759512-R-6401759402-R.png",
-      "/wabco/G254-L-OEM.png",
-      "/wabco/G254-R-OEM.png",
-      "/wabco/G256-L-OEM-K0015378.png",
-      "/wabco/G256-R-OEM-K046764K50.png",
-      "/wabco/G257-L-OEM.png",
-      "/wabco/G257-R-OEM.png",
-      "/wabco/G-P-254-1-OEM.png",
+  
 
     ].map((src, index) => (
       <div
