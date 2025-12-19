@@ -12,7 +12,7 @@ export default function KurumsalPage() {
 
   {/* SLIDER RESİMLERİ */}
   <img
-          src="/slider3.png"
+          src="/slider4.png"
           className="absolute inset-0 w-full h-full object-cover brightness-[1.1]"
         />
 
