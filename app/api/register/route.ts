@@ -1,15 +1,11 @@
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
-
-const prisma = new PrismaClient();
+import { prisma } from "@/lib/prisma";
 
 export async function POST(req: Request) {
   try {
-    // 🔽 acceptedPolicy'yi body'den alıyoruz
     const { name, email, password, acceptedPolicy } = await req.json();
 
-    // 🔴 KVKK ZORUNLU KONTROL
     if (!acceptedPolicy) {
       return NextResponse.json(
         { error: "Gizlilik politikası kabul edilmelidir." },
