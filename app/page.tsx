@@ -18,19 +18,18 @@ export default function HomePage() {
  return (
   <main className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-200">
 
-    {/* HERO SLIDER – MOBILE SAFE FULLSCREEN */}
-<section
+  <section
   className="
     relative
     w-full
-    h-screen              /* fallback */
-    min-h-[100dvh]        /* 🔥 gerçek mobil tam ekran */
+    h-screen
+    min-h-[100dvh]
     md:min-h-[650px]
     lg:min-h-[800px]
     overflow-hidden
   "
 >
-  {/* SLIDER 1 (IMAGE) */}
+  {/* SLIDER 1 – IMAGE (YAZI YOK) */}
   <img
     src="/slider1.jpeg"
     alt="Slider 1"
@@ -43,7 +42,7 @@ export default function HomePage() {
     "
   />
 
-  {/* SLIDER 2 (VIDEO) */}
+  {/* SLIDER 2 – VIDEO */}
   <video
     src="/slider2.mp4"
     autoPlay
@@ -59,15 +58,16 @@ export default function HomePage() {
     "
   />
 
-  {/* TEXT OVERLAY */}
+  {/* ✅ SADECE SLIDER 2 YAZISI */}
   <div
     className="
       absolute inset-0
-      flex items-center justify-center   /* 🔥 pt hack YOK */
+      flex items-center justify-center
       text-center
       px-6 md:px-10
-      z-[30]
+      z-30
       pointer-events-none
+      slider-fade slider2   /* 🔥 kritik */
     "
   >
     <p
@@ -78,7 +78,7 @@ export default function HomePage() {
         leading-relaxed
         max-w-3xl
         slideDownReal
-        [text-shadow:0_0_10px_rgba(0,0,0,0.8),0_0_20px_rgba(0,0,0,0.6),0_3px_12px_rgba(0,0,0,0.7)]
+        [text-shadow:0_0_10px_rgba(0,0,0,0.8),0_0_20px_rgba(0,0,0,0.6)]
       "
     >
       Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
