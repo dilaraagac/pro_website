@@ -57,8 +57,11 @@ export default function HomePage() {
 {/* ✅ SADECE SLIDER 2 YAZISI */}
 <div
   className="
-    absolute inset-0
-    flex flex-col items-center justify-center
+    absolute
+    top-8 md:top-14 lg:top-20   /* 🔥 YUKARI SABİT */
+    left-1/2
+    -translate-x-1/2
+
     text-center
     px-6 md:px-12
     z-30
@@ -74,9 +77,7 @@ export default function HomePage() {
       tracking-wide
       leading-tight
       whitespace-nowrap
-      slider2-text
 
-      /* 🔥 BEYAZ OUTLINE + YUMUŞAK GÖLGE */
       [text-shadow:
         -2px_-2px_0_rgba(255,255,255,0.9),
          2px_-2px_0_rgba(255,255,255,0.9),
@@ -93,13 +94,13 @@ export default function HomePage() {
   <p
     className="
       text-gray-800
-      mt-2 md:mt-4
+      mt-2 md:mt-3
       text-lg sm:text-xl md:text-3xl lg:text-4xl
       font-semibold
       tracking-wide
       leading-tight
       whitespace-nowrap
-      slider2-text
+      
 
       [text-shadow:
         -1.5px_-1.5px_0_rgba(255,255,255,0.85),

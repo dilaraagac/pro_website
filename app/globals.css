@@ -139,10 +139,6 @@ body {
 }
 
 
-.slider2-text {
-  animation: slider2Timing 10s linear infinite;
-}
-
 @keyframes slider2Timing {
   0%, 49% {
     opacity: 0;
