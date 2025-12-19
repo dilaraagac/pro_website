@@ -2,7 +2,7 @@ import { Menu, X } from "lucide-react";
 import ProductSearch from "./components/ProductSearch";
 import { getAllProductImages } from "@/lib/getProducts";
 import HomeClient from "./components/HomeClient";
-import { useEffect, useState } from "react";
+
 
 
 // Google için global type tanımı
@@ -15,15 +15,6 @@ declare global {
 
 export default function HomePage() {
   const images = getAllProductImages();
-  const [activeSlide, setActiveSlide] = useState<1 | 2>(1);
-
-useEffect(() => {
-  const interval = setInterval(() => {
-    setActiveSlide(prev => (prev === 1 ? 2 : 1));
-  }, 5000); // 5 saniye
-
-  return () => clearInterval(interval);
-}, []);
 
 
  return (
@@ -35,15 +26,13 @@ useEffect(() => {
   <img
     src="/slider1.jpeg"
     className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000
-      ${activeSlide === 1 ? "opacity-100" : "opacity-0"}
-    `}
+     `}
   />
 
   {/* SLIDER 2 */}
   <img
     src="/slider2.png"
     className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000
-      ${activeSlide === 2 ? "opacity-100" : "opacity-0"}
     `}
   />
   
