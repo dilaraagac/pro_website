@@ -99,6 +99,38 @@ body {
   animation-fill-mode: both; /* 🔥 KRİTİK */
 }
 
+/* ============================= */
+/* SLIDER 2 TEXT — TAM SENKRON  */
+/* ============================= */
+
+@keyframes fade2-text {
+  0%, 49% {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  50%, 95% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.slider2-only {
+  opacity: 0;
+  visibility: hidden;
+
+  animation-name: fade2-text;
+  animation-duration: 10s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
 
 
 /* ============================= */
