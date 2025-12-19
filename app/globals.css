@@ -41,7 +41,6 @@ body {
   object-fit: cover;
   backface-visibility: hidden;
   transform: translateZ(0);
-  transition: opacity 1s linear;
 }
 
 /* ============================= */
@@ -68,8 +67,12 @@ body {
 }
 
 @keyframes fade1 {
-  0%, 45% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+  0%, 45% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
 }
 
 @keyframes fade2 {
@@ -83,24 +86,8 @@ body {
   }
 }
 
-
 /* ============================= */
-/* SLIDER 2 TEXT — %100 KİLİTLİ  */
-/* ============================= */
-
-.slider2-only {
-  opacity: 0;
-  visibility: hidden;
-
-  animation-name: fade2;
-  animation-duration: 10s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  animation-fill-mode: both; /* 🔥 KRİTİK */
-}
-
-/* ============================= */
-/* SLIDER 2 TEXT — TAM SENKRON  */
+/* SLIDER 2 TEXT — TAM SENKRON   */
 /* ============================= */
 
 @keyframes fade2-text {
@@ -123,15 +110,12 @@ body {
 .slider2-only {
   opacity: 0;
   visibility: hidden;
-
   animation-name: fade2-text;
   animation-duration: 10s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-fill-mode: both;
 }
-
-
 
 /* ============================= */
 /* GOOGLE TRANSLATE FIXES        */
@@ -142,7 +126,8 @@ body {
   display: none !important;
 }
 
-html, body {
+html,
+body {
   margin-top: 0 !important;
   padding-top: 0 !important;
   position: static !important;
