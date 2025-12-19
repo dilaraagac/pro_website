@@ -2,6 +2,7 @@ import { Menu, X } from "lucide-react";
 import ProductSearch from "./components/ProductSearch";
 import { getAllProductImages } from "@/lib/getProducts";
 import HomeClient from "./components/HomeClient";
+import { useEffect, useState } from "react";
 
 
 // Google için global type tanımı
@@ -14,107 +15,55 @@ declare global {
 
 export default function HomePage() {
   const images = getAllProductImages();
+  const [activeSlide, setActiveSlide] = useState<1 | 2>(1);
+
+useEffect(() => {
+  const interval = setInterval(() => {
+    setActiveSlide(prev => (prev === 1 ? 2 : 1));
+  }, 5000); // 5 saniye
+
+  return () => clearInterval(interval);
+}, []);
+
 
  return (
   <main className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-200">
 
-  <section
-  className="
-    relative
-    w-full
-    h-screen
-    min-h-[100dvh]
-    md:min-h-[650px]
-    lg:min-h-[800px]
-    overflow-hidden
-  "
->
-  {/* SLIDER 1 – IMAGE (YAZI YOK) */}
+  <section className="relative w-full h-screen overflow-hidden">
+
+  {/* SLIDER 1 */}
   <img
     src="/slider1.jpeg"
-    alt="Slider 1"
-    className="
-      absolute inset-0
-      w-full h-full
-      object-cover
-      brightness-[1.15] contrast-[1.2]
-      slider-fade slider1
-    "
+    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000
+      ${activeSlide === 1 ? "opacity-100" : "opacity-0"}
+    `}
   />
-{/* SLIDER 2 – IMAGE */}
-<img
-  src="/slider2.png"
-  alt="Slider 2"
-  className="
-    absolute inset-0
-    w-full h-full
-    object-cover
-    brightness-[1.15] contrast-[1.2]
-    slider-fade slider2
-  "
-/>
 
-{/* ✅ SADECE SLIDER 2 YAZISI */}
-<div
-  className="
-    absolute
-    top-8 md:top-14 lg:top-20   /* 🔥 YUKARI SABİT */
-    left-1/2
-    -translate-x-1/2
+  {/* SLIDER 2 */}
+  <img
+    src="/slider2.png"
+    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000
+      ${activeSlide === 2 ? "opacity-100" : "opacity-0"}
+    `}
+  />
 
-    text-center
-    px-6 md:px-12
-    z-30
-    pointer-events-none
-  "
->
-  {/* ÜST SATIR */}
-  <p
-    className="
-      text-gray-900
-      text-xl sm:text-2xl md:text-4xl lg:text-5xl
-      font-extrabold
-      tracking-wide
-      leading-tight
-      whitespace-nowrap
+  {/* 🔥 YAZI — SADECE SLIDER 2’DE RENDER */}
+  {activeSlide === 2 && (
+    <div className="
+      absolute top-8 left-1/2 -translate-x-1/2
+      text-center px-6 z-30 pointer-events-none
+    ">
+      <p className="text-4xl font-extrabold text-gray-900">
+        Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
+      </p>
+      <p className="mt-3 text-2xl font-semibold text-gray-800">
+        Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
+      </p>
+    </div>
+  )}
 
-      [text-shadow:
-        -2px_-2px_0_rgba(255,255,255,0.9),
-         2px_-2px_0_rgba(255,255,255,0.9),
-        -2px_ 2px_0_rgba(255,255,255,0.9),
-         2px_ 2px_0_rgba(255,255,255,0.9),
-         0_6px_14px_rgba(0,0,0,0.35)
-      ]
-    "
-  >
-    Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
-  </p>
-
-  {/* ALT SATIR */}
-  <p
-    className="
-      text-gray-800
-      mt-2 md:mt-3
-      text-lg sm:text-xl md:text-3xl lg:text-4xl
-      font-semibold
-      tracking-wide
-      leading-tight
-      whitespace-nowrap
-      
-
-      [text-shadow:
-        -1.5px_-1.5px_0_rgba(255,255,255,0.85),
-         1.5px_-1.5px_0_rgba(255,255,255,0.85),
-        -1.5px_ 1.5px_0_rgba(255,255,255,0.85),
-         1.5px_ 1.5px_0_rgba(255,255,255,0.85),
-         0_4px_10px_rgba(0,0,0,0.3)
-      ]
-    "
-  >
-    Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
-  </p>
-</div>
 </section>
+
 
 
       {/* KARTLAR */}

@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
         <div className="absolute inset-0 flex items-center justify-center">
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white
             drop-shadow-[0_0_20px_rgba(255,255,255,0.9)] tracking-wide">
-            GİZLİLİK POLİTİKASI
+            GİZLİLİK
           </h1>
         </div>
       </section>
