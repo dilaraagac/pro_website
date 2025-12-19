@@ -1,7 +1,7 @@
 import { Menu, X } from "lucide-react";
 import ProductSearch from "./components/ProductSearch";
 import { getAllProductImages } from "@/lib/getProducts";
-import HomeClient from "./components/HomeClient";
+
 
 
 
@@ -25,36 +25,18 @@ export default function HomePage() {
   {/* SLIDER 1 */}
   <img
     src="/slider1.jpeg"
-    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000
-     `}
+    className="slider-fade slider1"
+    alt="Pro Brake Caliper Slider 1"
   />
 
   {/* SLIDER 2 */}
   <img
     src="/slider2.png"
-    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000
-    `}
+    className="slider-fade slider2"
+    alt="Pro Brake Caliper Slider 2"
   />
-  
- {/*
-  { 🔥 YAZI — SADECE SLIDER 2’DE RENDER }
-  {activeSlide === 2 && (
-    <div className="
-      absolute top-8 left-1/2 -translate-x-1/2
-      text-center px-6 z-30 pointer-events-none
-    ">
-      <p className="text-4xl font-extrabold text-gray-900">
-        Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
-      </p>
-      <p className="mt-3 text-2xl font-semibold text-gray-800">
-        Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
-      </p>
-    </div>
-  )}
-  */}
 
 </section>
-
 
 
       {/* KARTLAR */}
