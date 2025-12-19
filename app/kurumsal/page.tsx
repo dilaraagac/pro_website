@@ -36,6 +36,8 @@ export default function KurumsalPage() {
             {/* --- HAKKIMIZDA --- */}
             {activeTab === "hakkimizda" && (
               <div>
+
+                <h2 className="text-2xl font-bold text-red-600">HAKKIMIZDA</h2>
                 <p className="text-black">
                   Pro Brake Caliper, 2017 yılında otomotiv fren sistemleri alanında faaliyet göstermek üzere kurulmuştur. 
                   Kuruluşundan bu yana kalite, güvenlik ve sürdürülebilir üretim anlayışını temel ilke edinerek, 
