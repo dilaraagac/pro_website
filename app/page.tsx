@@ -54,56 +54,64 @@ export default function HomePage() {
   "
 />
 
-{/* ✅ SLIDER 2 YAZISI */}
+{/* ✅ SADECE SLIDER 2 YAZISI */}
 <div
   className="
     absolute inset-0
-    flex items-center justify-center
+    flex flex-col items-center justify-center
+    text-center
+    px-6 md:px-12
     z-30
     pointer-events-none
   "
 >
-  {/* 🔥 ARKA PLAN PANEL */}
-  <div
+  {/* ÜST SATIR */}
+  <p
     className="
-      bg-white/70
-      backdrop-blur-md
-      px-8 md:px-14
-      py-6 md:py-8
-      rounded-xl
-      shadow-2xl
-      text-center
+      text-black
+      text-xl sm:text-2xl md:text-4xl lg:text-5xl
+      font-extrabold
+      tracking-wide
+      leading-tight
+      whitespace-nowrap
+      slider2-text
+
+      /* 🔥 BEYAZ STROKE + SHADOW */
+      [text-shadow:
+        -2px_-2px_0_#fff,
+         2px_-2px_0_#fff,
+        -2px_ 2px_0_#fff,
+         2px_ 2px_0_#fff,
+         0_4px_10px_rgba(0,0,0,0.35)
+      ]
     "
   >
-    {/* ÜST SATIR */}
-    <p
-      className="
-        text-black
-        text-xl sm:text-2xl md:text-4xl lg:text-5xl
-        font-extrabold
-        tracking-wide
-        whitespace-nowrap
-        slider2-text
-      "
-    >
-      Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
-    </p>
+    Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
+  </p>
 
-    {/* ALT SATIR */}
-    <p
-      className="
-        text-black
-        mt-2 md:mt-3
-        text-lg sm:text-xl md:text-3xl lg:text-4xl
-        font-semibold
-        tracking-wide
-        whitespace-nowrap
-        slider2-text
-      "
-    >
-      Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
-    </p>
-  </div>
+  {/* ALT SATIR */}
+  <p
+    className="
+      text-black
+      mt-2 md:mt-4
+      text-lg sm:text-xl md:text-3xl lg:text-4xl
+      font-semibold
+      tracking-wide
+      leading-tight
+      whitespace-nowrap
+      slider2-text
+
+      [text-shadow:
+        -1.5px_-1.5px_0_#fff,
+         1.5px_-1.5px_0_#fff,
+        -1.5px_ 1.5px_0_#fff,
+         1.5px_ 1.5px_0_#fff,
+         0_3px_8px_rgba(0,0,0,0.3)
+      ]
+    "
+  >
+    Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
+  </p>
 </div>
 </section>
 
