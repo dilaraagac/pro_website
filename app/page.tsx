@@ -55,44 +55,45 @@ export default function HomePage() {
 />
 
 {/* ✅ SADECE SLIDER 2 YAZISI */}
+{/* ✅ SADECE SLIDER 2 YAZISI */}
 <div
   className="
     absolute inset-0
-    flex items-center justify-center
+    flex flex-col items-center justify-center
     text-center
     px-6 md:px-12
     z-30
     pointer-events-none
   "
 >
+  {/* ÜST SATIR */}
   <p
     className="
-      text-white
-
-      /* 🔥 BOYUT */
-      text-xl
-      sm:text-2xl
-      md:text-4xl
-      lg:text-5xl
-
-      /* 🔥 AĞIRLIK & OKUNURLUK */
+      text-black
+      text-xl sm:text-2xl md:text-4xl lg:text-5xl
       font-extrabold
-      leading-snug
+      leading-tight
       tracking-wide
-      max-w-4xl
-
+      whitespace-nowrap
       slider2-text
-
-      /* 🔥 DAHA GÜÇLÜ GÖLGE */
-      [text-shadow:
-        0_0_15px_rgba(0,0,0,0.9),
-        0_0_30px_rgba(0,0,0,0.7),
-        0_0_50px_rgba(0,0,0,0.5)
-      ]
     "
   >
     Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
-    <br />
+  </p>
+
+  {/* ALT SATIR */}
+  <p
+    className="
+      text-black
+      mt-2 md:mt-4
+      text-lg sm:text-xl md:text-3xl lg:text-4xl
+      font-semibold
+      leading-tight
+      tracking-wide
+      whitespace-nowrap
+      slider2-text
+    "
+  >
     Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
   </p>
 </div>
