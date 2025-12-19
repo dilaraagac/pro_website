@@ -36,6 +36,51 @@ export default function HomePage() {
     alt="Pro Brake Caliper Slider 2"
   />
 
+
+  {/* 🔥 SADECE SLIDER 2 YAZISI */}
+<div
+  className="
+    absolute
+    top-12 md:top-20
+    left-1/2
+    -translate-x-1/2
+
+    text-center
+    px-6 md:px-12
+    z-30
+    pointer-events-none
+    slider2-only
+  "
+>
+  <p
+    className="
+      text-black
+      text-xl sm:text-2xl md:text-4xl lg:text-5xl
+      font-extrabold
+      tracking-wide
+      leading-tight
+      whitespace-nowrap
+
+      drop-shadow-[0_3px_3px_rgba(255,255,255,0.9)]
+    "
+  >
+    Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
+  </p>
+
+  <p
+    className="
+      mt-3
+      text-black
+      text-lg sm:text-xl md:text-3xl
+      font-bold
+      tracking-wide
+
+      drop-shadow-[0_2px_2px_rgba(255,255,255,0.9)]
+    "
+  >
+    Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
+  </p>
+</div>
 </section>
 
 
