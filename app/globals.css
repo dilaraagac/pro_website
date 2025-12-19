@@ -87,31 +87,42 @@ body {
 }
 
 /* ============================= */
-/* SLIDER 2 TEXT — TAM SENKRON   */
+/* SLIDER 2 TEXT — KESİN KİLİTLİ */
 /* ============================= */
 
-@keyframes fade2-text {
-  0%, 49% {
+@keyframes slider2Text {
+  0% {
     opacity: 0;
     visibility: hidden;
+    transform: translateY(10px);
   }
 
-  50%, 95% {
+  10% {
     opacity: 1;
     visibility: visible;
+    transform: translateY(0);
+  }
+
+  90% {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 
   100% {
     opacity: 0;
     visibility: hidden;
+    transform: translateY(10px);
   }
 }
 
 .slider2-only {
   opacity: 0;
   visibility: hidden;
-  animation-name: fade2-text;
-  animation-duration: 10s;
+
+  animation-name: slider2Text;
+  animation-duration: 5s;
+  animation-delay: 5s;           /* 🔥 ASIL KİLİT */
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-fill-mode: both;
