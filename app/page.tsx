@@ -59,33 +59,36 @@ export default function HomePage() {
   />
 
   {/* ✅ SADECE SLIDER 2 YAZISI */}
-  <div
+{/* ✅ SADECE SLIDER 2 YAZISI */}
+<div
+  className="
+    absolute inset-0
+    flex items-center justify-center
+    text-center
+    px-6 md:px-10
+    z-30
+    pointer-events-none
+    slider-fade slider2
+  "
+>
+  <p
     className="
-      absolute inset-0
-      flex items-center justify-center
-      text-center
-      px-6 md:px-10
-      z-30
-      pointer-events-none
-      slider-fade slider2   /* 🔥 kritik */
+      text-white
+      text-base sm:text-lg md:text-2xl
+      font-semibold
+      leading-relaxed
+      max-w-3xl
+
+      slider2-text-motion   /* 🔥 YENİ – slide efekti */
+      
+      [text-shadow:0_0_10px_rgba(0,0,0,0.8),0_0_20px_rgba(0,0,0,0.6)]
     "
   >
-    <p
-      className="
-        text-white
-        text-base sm:text-lg md:text-2xl
-        font-semibold
-        leading-relaxed
-        max-w-3xl
-        slideDownReal
-        [text-shadow:0_0_10px_rgba(0,0,0,0.8),0_0_20px_rgba(0,0,0,0.6)]
-      "
-    >
-      Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
-      <br />
-      Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
-    </p>
-  </div>
+    Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
+    <br />
+    Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
+  </p>
+</div>
 </section>
 
 
