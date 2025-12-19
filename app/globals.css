@@ -78,32 +78,36 @@ body {
 }
 
 /* ============================= */
-/* SLIDER 2 TEXT (ONLY WHEN ACTIVE) */
+/* SLIDER 2 TEXT — ONLY SLIDE 2  */
 /* ============================= */
 
 .slider2-only {
   opacity: 0;
+  visibility: hidden;
   animation: slider2TextTiming 10s linear infinite;
 }
 
-/* ❌ AŞAĞI KAYMA YOK */
-/* ❌ translateY YOK */
-/* ✅ SADECE FADE */
-
 @keyframes slider2TextTiming {
+  /* Slider 1 boyunca TAMAMEN YOK */
   0%,
   49% {
     opacity: 0;
+    visibility: hidden;
   }
 
+  /* Slider 2 başlar */
   50% {
     opacity: 1;
+    visibility: visible;
   }
 
+  /* Slider 2 boyunca görünür */
   100% {
     opacity: 1;
+    visibility: visible;
   }
 }
+
 
 /* ============================= */
 /* GOOGLE TRANSLATE FIXES        */
