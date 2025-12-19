@@ -38,6 +38,7 @@ export default function KurumsalPage() {
               <div>
 
                 <h2 className="text-2xl font-bold text-red-600">HAKKIMIZDA</h2>
+                
                 <p className="text-black">
                   Pro Brake Caliper, 2017 yılında otomotiv fren sistemleri alanında faaliyet göstermek üzere kurulmuştur. 
                   Kuruluşundan bu yana kalite, güvenlik ve sürdürülebilir üretim anlayışını temel ilke edinerek, 
@@ -69,7 +70,7 @@ export default function KurumsalPage() {
             {/* --- MİSYON & VİZYON --- */}
             {activeTab === "misyon" && (
               <div>
-                <h2 className="text-2xl font-bold text-red-600">Misyonumuz</h2>
+                <h2 className="text-2xl font-bold text-red-600">MİSYONUMUZ</h2>
 
                 <p className="mt-4 text-black">
                   Ağır vasıta fren sistemleri alanında
@@ -77,7 +78,7 @@ export default function KurumsalPage() {
                   ilkeleriyle fark yaratmak.
                 </p>
 
-                <h2 className="text-2xl font-bold text-red-600 mt-10">Vizyonumuz</h2>
+                <h2 className="text-2xl font-bold text-red-600 mt-10">VİZYONUMUZ</h2>
 
                 <p className="mt-4 text-black">
                   Yerli üretimle dünyaya standartlarında ürünler sunarak, küresel pazarda tercih edilen bir marka olmak.
