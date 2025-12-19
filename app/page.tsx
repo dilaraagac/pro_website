@@ -1,3 +1,5 @@
+"use client";
+
 import { Menu, X } from "lucide-react";
 import ProductSearch from "./components/ProductSearch";
 import { getAllProductImages } from "@/lib/getProducts";
