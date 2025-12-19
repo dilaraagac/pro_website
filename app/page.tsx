@@ -1,5 +1,3 @@
-"use client";
-
 import { Menu, X } from "lucide-react";
 import ProductSearch from "./components/ProductSearch";
 import { getAllProductImages } from "@/lib/getProducts";
@@ -48,8 +46,9 @@ useEffect(() => {
       ${activeSlide === 2 ? "opacity-100" : "opacity-0"}
     `}
   />
-
-  {/* 🔥 YAZI — SADECE SLIDER 2’DE RENDER */}
+  
+ {/*
+  { 🔥 YAZI — SADECE SLIDER 2’DE RENDER }
   {activeSlide === 2 && (
     <div className="
       absolute top-8 left-1/2 -translate-x-1/2
@@ -63,6 +62,7 @@ useEffect(() => {
       </p>
     </div>
   )}
+  */}
 
 </section>
 
