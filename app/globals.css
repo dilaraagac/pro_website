@@ -29,9 +29,8 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-
 /* ============================= */
-/* SLIDER — FLASH ENGELLEME      */
+/* SLIDER BASE                   */
 /* ============================= */
 
 .slider-base {
@@ -45,7 +44,9 @@ body {
   transition: opacity 1s linear;
 }
 
-/* === 2 li SLIDER ANİMASYONU === */
+/* ============================= */
+/* SLIDER FADE (2 SLIDE)         */
+/* ============================= */
 
 .slider-fade {
   position: absolute;
@@ -53,20 +54,11 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation-duration: 12s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-.slider-fade {
-  position: absolute;
-  inset: 0;
   animation-duration: 10s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
 
-/* 2 videonun sırayla görünmesi */
 .slider1 {
   animation-name: fade1;
 }
@@ -85,94 +77,43 @@ body {
   50%, 100% { opacity: 1; }
 }
 
-/* -------------------------------------------------- */
-/* YAZILAR İÇİN SOL TARAFTAN GİRİŞ ANİMASYONU (NEW)   */
-/* -------------------------------------------------- */
-@keyframes slideIn {
-  0% {
-    opacity: 0;
-    transform: translateX(-60px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
+/* ============================= */
+/* SLIDER 2 TEXT (ONLY WHEN ACTIVE) */
+/* ============================= */
+
+.slider2-only {
+  opacity: 0;
+  animation: slider2TextTiming 10s linear infinite;
 }
 
-@keyframes slideDown {
-  0% {
-    opacity: 0;
-    transform: translateY(-50px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+/* ❌ AŞAĞI KAYMA YOK */
+/* ❌ translateY YOK */
+/* ✅ SADECE FADE */
 
-/* SLIDER 1 YAZISI SADECE 1. SLAYTTA GÖRÜNSÜN VE HER DÖNGÜDE TEKRAR SOLDAN GELSİN */
-.slider1-text {
-  animation: slider1Timing 10s linear infinite;
-}
+@keyframes slider2TextTiming {
+  0%,
+  49% {
+    opacity: 0;
+  }
 
-@keyframes slider1Timing {
-  0% {
-    opacity: 0;
-    transform: translateX(-80px); /* görünmez + solda bekle */
-  }
-  5% {
-    opacity: 1;
-    transform: translateX(0);     /* 0–5% arası soldan gelsin */
-  }
-  45% {
-    opacity: 1;
-    transform: translateX(0);     /* slider1 görünürken sabit kalsın */
-  }
-  50% {
-    opacity: 0;
-    transform: translateX(0);     /* slider2 devreye girince kaybolsun */
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(0);     /* döngü bitene kadar kapalı */
-  }
-}
-
-
-@keyframes slider2Timing {
-  0%, 49% {
-    opacity: 0;
-    transform: translateY(-60px);  /* Yukarıda bekle */
-  }
   50% {
     opacity: 1;
-    transform: translateY(-60px);  /* Göründüğü anda hâlâ yukarıda */
   }
-  58% {
-    opacity: 1;
-    transform: translateY(0);      /* Burada aşağı iner */
-  }
+
   100% {
     opacity: 1;
-    transform: translateY(0);      /* Slider bitene kadar yerinde kalır */
   }
 }
-
-
 
 /* ============================= */
 /* GOOGLE TRANSLATE FIXES        */
 /* ============================= */
 
-/* Üstte çıkan büyük Google Banner tamamen gizlensin */
-.goog-te-banner-frame {
-  display: none !important;
-}
+.goog-te-banner-frame,
 .goog-te-banner-frame.skiptranslate {
   display: none !important;
 }
 
-/* Google body’ye margin-top eklemesin */
 html, body {
   margin-top: 0 !important;
   padding-top: 0 !important;
@@ -183,105 +124,7 @@ body {
   top: 0 !important;
 }
 
-/* Google'ın otomatik eklediği gizli overlay div’i yok et */
 .skiptranslate {
   position: absolute !important;
   top: -9999px !important;
-  left: -9999px !important;
-  width: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
-}
-
-/* Dropdown görünür olsun */
-#google_translate_element {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  z-index: 9999 !important;
-}
-
-/* Dropdown tasarımı */
-#google_translate_element select {
-  padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid #ccc !important;
-  background-color: #fff !important;
-  color: #000 !important;
-  font-size: 14px;
-}
-
-/* Google gadget ikonları görünür olsun (gizlersek menu bozuluyor) */
-.goog-te-gadget-icon {
-  display: inline-block !important;
-}
-
-.goog-te-gadget-simple img {
-  display: inline-block !important;
-}
-
-/* Tooltip iptali */
-.goog-tooltip, 
-.goog-tooltip:hover {
-  display: none !important;
-}
-
-/* GOOGLE TRANSLATE OVERLAY KILL – %100 ÇÖZÜM */
-.goog-te-banner-frame {
-  display: none !important;
-}
-
-body {
-  top: 0 !important;
-}
-
-.goog-tooltip,
-.goog-tooltip:hover {
-  display: none !important;
-}
-
-.goog-te-gadget {
-  font-size: 0 !important;
-}
-
-/* Google'ın görünmez overlay'ini etkisiz hale getir */
-.skiptranslate {
-  position: static !important;
-}
-
-.goog-te-menu-frame {
-  z-index: 999999999 !important;
-}
-
-@keyframes fade-slide-down {
-  0% {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-slide-down {
-  animation: fade-slide-down 0.25s ease-out;
-}
-
-@keyframes slideDown {
-  0% { opacity: 0; transform: translateY(-25px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-.animate-slideDown {
-  animation: slideDown 0.25s ease-out;
-}
-
-@keyframes fade {
-  0% { opacity: 0 }
-  100% { opacity: 1 }
-}
-
-.animate-fade {
-  animation: fade 0.25s ease-in;
 }
