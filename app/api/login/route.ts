@@ -1,10 +1,8 @@
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { prisma } from "@/lib/prisma";
 
 export async function POST(req: Request) {
-  const prisma = new PrismaClient(); // ✅ SADECE BURADA
-
   try {
     const { email, password } = await req.json();
 
@@ -52,7 +50,5 @@ export async function POST(req: Request) {
       { message: "Internal server error" },
       { status: 500 }
     );
-  } finally {
-    await prisma.$disconnect(); // 🔥 önemli
   }
 }
