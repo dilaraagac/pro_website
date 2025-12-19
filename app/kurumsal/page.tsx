@@ -37,35 +37,30 @@ export default function KurumsalPage() {
             {activeTab === "hakkimizda" && (
               <div>
                 <p className="text-black">
-                  <b>PRO BRAKE CALIPER</b>, 2017 yılından bu yana ağır vasıta araçlar için yüksek
-                  performanslı ve dayanıklı <b>fren kaliperi (brake caliper)</b> üretiminde uzmanlaşmış,
-                  yerli sermaye ile kurulmuş bir mühendislik ve üretim firmasıdır.
+                  Pro Brake Caliper, 2017 yılında otomotiv fren sistemleri alanında faaliyet göstermek üzere kurulmuştur. 
+                  Kuruluşundan bu yana kalite, güvenlik ve sürdürülebilir üretim anlayışını temel ilke edinerek, 
+                  sektörün ihtiyaçlarına yüksek standartlarda çözümler sunmaktadır.
                 </p>
 
                 <p className="text-black mt-4">
-                  Ticari araçların yük taşıma kapasitesi, sürüş güvenliği ve fren sistemlerinde
-                  ihtiyaç duyduğu hassasiyeti karşılamak adına Ar-Ge odaklı çalışmalarla yüksek
-                  kalite standartlarında çözümler sunuyoruz. Ürünlerimiz modern üretim tesisimizde
-                  uluslararası kalite yönetim sistemlerine uygun şekilde, %100 kalite kontrol
-                  süreçlerinden geçirilerek üretilmektedir.
+                  Bünyesinde bulunan kendi dökümhanesi sayesinde üretimin en kritik aşaması olan döküm sürecini 
+                  tamamen kontrol altında tutan Pro Brake Caliper, bu sayede ürünlerinde yüksek dayanım, ölçü hassasiyeti 
+                  ve kalite sürekliliği sağlamaktadır. Dökümden işleme, montajdan kalite kontrole kadar tüm üretim süreçleri 
+                  entegre bir yapı içerisinde yürütülmektedir.
                 </p>
 
                 <p className="text-black mt-4">
-                  Yerli üretim gücümüz ve teknik uzmanlığımız sayesinde sadece Türkiye pazarında değil,
-                  başta Avrupa ve Orta Doğu olmak üzere birçok ülkede güvenle kullanılmaktayız.
-                  Hızlı teslimat, teknik destek ve sürdürülebilir kalite anlayışımızla iş ortaklarımızın
-                  ihtiyaçlarına tam zamanında ve doğru çözümler sunuyoruz.
+                  Pro Brake Caliper; ağır vasıta araçlar için fren kaliperi üretimi konusunda uzmanlaşmış olup, 
+                  modern üretim teknolojileri ve sürekli geliştirilen mühendislik altyapısıyla hem yurt içi hem de yurt dışı 
+                  pazarlara hizmet vermektedir.
                 </p>
 
-                <h2 className="text-2xl font-bold text-red-600 mt-10">Neden PRO BRAKE CALIPER?</h2>
+                 <p className="text-black mt-4">
+                  Müşteri memnuniyetini merkeze alan yaklaşımı, kalite standartlarına olan bağlılığı ve sürekli iyileştirme anlayışıyla 
+                  Pro Brake Caliper, otomotiv sektöründe güvenilir ve sürdürülebilir bir iş ortağı olmayı hedeflemektedir.
+                </p>
 
-                <ul className="list-disc ml-6 space-y-2 mt-4 text-black">
-                  <li>Ağır ticari araçlara özel mühendislik çözümleri geliştiriyoruz.</li>
-                  <li>OEM ve satış sonrası (aftermarket) pazarlara yönelik üretim yapıyoruz.</li>
-                  <li>Üretim süreçlerimizi teknolojik yatırımlarla sürekli geliştiriyoruz.</li>
-                  <li>Kalite, güven ve müşteri memnuniyetini her zaman ön planda tutuyoruz.</li>
-                  <li>Yerli üretimin gücünü uluslararası kaliteyle buluşturuyoruz.</li>
-                </ul>
+                
               </div>
             )}
 
