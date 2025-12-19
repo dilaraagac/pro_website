@@ -41,34 +41,31 @@ export default function HomePage() {
       slider-fade slider1
     "
   />
+{/* SLIDER 2 – VIDEO */}
+<video
+  src="/slider2.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  className="
+    absolute inset-0
+    w-full h-full
+    object-cover
+    brightness-[1.15] contrast-[1.2]
+    slider-fade slider2
+  "
+/>
 
-  {/* SLIDER 2 – VIDEO */}
-  <video
-    src="/slider2.mp4"
-    autoPlay
-    loop
-    muted
-    playsInline
-    className="
-      absolute inset-0
-      w-full h-full
-      object-cover
-      brightness-[1.15] contrast-[1.2]
-      slider-fade slider2
-    "
-  />
-
-  {/* ✅ SADECE SLIDER 2 YAZISI */}
 {/* ✅ SADECE SLIDER 2 YAZISI */}
 <div
   className="
     absolute inset-0
-    flex items-center justify-center
+    flex items-center justify-center   /* merkez */
     text-center
     px-6 md:px-10
     z-30
     pointer-events-none
-    slider-fade slider2
   "
 >
   <p
@@ -79,8 +76,8 @@ export default function HomePage() {
       leading-relaxed
       max-w-3xl
 
-      slider2-text-motion   /* 🔥 YENİ – slide efekti */
-      
+      slider2-text  /* 🔥 SADECE BU ANİMASYON */
+
       [text-shadow:0_0_10px_rgba(0,0,0,0.8),0_0_20px_rgba(0,0,0,0.6)]
     "
   >
