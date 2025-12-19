@@ -41,13 +41,10 @@ export default function HomePage() {
       slider-fade slider1
     "
   />
-{/* SLIDER 2 – VIDEO */}
-<video
-  src="/slider2.mp4"
-  autoPlay
-  loop
-  muted
-  playsInline
+{/* SLIDER 2 – IMAGE */}
+<img
+  src="/slider2.png"
+  alt="Slider 2"
   className="
     absolute inset-0
     w-full h-full
@@ -61,9 +58,9 @@ export default function HomePage() {
 <div
   className="
     absolute inset-0
-    flex items-center justify-center   /* merkez */
+    flex items-center justify-center
     text-center
-    px-6 md:px-10
+    px-6 md:px-12
     z-30
     pointer-events-none
   "
@@ -71,14 +68,27 @@ export default function HomePage() {
   <p
     className="
       text-white
-      text-base sm:text-lg md:text-2xl
-      font-semibold
-      leading-relaxed
-      max-w-3xl
 
-      slider2-text  /* 🔥 SADECE BU ANİMASYON */
+      /* 🔥 BOYUT */
+      text-xl
+      sm:text-2xl
+      md:text-4xl
+      lg:text-5xl
 
-      [text-shadow:0_0_10px_rgba(0,0,0,0.8),0_0_20px_rgba(0,0,0,0.6)]
+      /* 🔥 AĞIRLIK & OKUNURLUK */
+      font-extrabold
+      leading-snug
+      tracking-wide
+      max-w-4xl
+
+      slider2-text
+
+      /* 🔥 DAHA GÜÇLÜ GÖLGE */
+      [text-shadow:
+        0_0_15px_rgba(0,0,0,0.9),
+        0_0_30px_rgba(0,0,0,0.7),
+        0_0_50px_rgba(0,0,0,0.5)
+      ]
     "
   >
     Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
