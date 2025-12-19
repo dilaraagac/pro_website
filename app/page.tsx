@@ -18,75 +18,76 @@ export default function HomePage() {
  return (
   <main className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-200">
 
-    {/* HERO SLIDER */}
-    <section
+    {/* HERO SLIDER – MOBILE SAFE FULLSCREEN */}
+<section
+  className="
+    relative
+    w-full
+    h-screen              /* fallback */
+    min-h-[100dvh]        /* 🔥 gerçek mobil tam ekran */
+    md:min-h-[650px]
+    lg:min-h-[800px]
+    overflow-hidden
+  "
+>
+  {/* SLIDER 1 (IMAGE) */}
+  <img
+    src="/slider1.jpeg"
+    alt="Slider 1"
+    className="
+      absolute inset-0
+      w-full h-full
+      object-cover
+      brightness-[1.15] contrast-[1.2]
+      slider-fade slider1
+    "
+  />
+
+  {/* SLIDER 2 (VIDEO) */}
+  <video
+    src="/slider2.mp4"
+    autoPlay
+    loop
+    muted
+    playsInline
+    className="
+      absolute inset-0
+      w-full h-full
+      object-cover
+      brightness-[1.15] contrast-[1.2]
+      slider-fade slider2
+    "
+  />
+
+  {/* TEXT OVERLAY */}
+  <div
+    className="
+      absolute inset-0
+      flex items-center justify-center   /* 🔥 pt hack YOK */
+      text-center
+      px-6 md:px-10
+      z-[30]
+      pointer-events-none
+    "
+  >
+    <p
       className="
-        relative 
-        h-[100svh]            /* 🔥 Mobilde tam ekran */
-        md:h-[650px]
-        lg:h-[800px]
-        w-full 
-        overflow-hidden
+        text-white
+        text-base sm:text-lg md:text-2xl
+        font-semibold
+        leading-relaxed
+        max-w-3xl
+        slideDownReal
+        [text-shadow:0_0_10px_rgba(0,0,0,0.8),0_0_20px_rgba(0,0,0,0.6),0_3px_12px_rgba(0,0,0,0.7)]
       "
     >
-      {/* SLIDER 1 (PNG) */}
-      <img
-        src="/slider1.jpeg"
-        className="
-          slider-fade slider1
-          absolute inset-0 
-          w-full h-full 
-          object-cover
-          brightness-[1.15] contrast-[1.2]
-        "
-        alt="Slider 1"
-      />
+      Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
+      <br />
+      Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
+    </p>
+  </div>
+</section>
 
-      {/* SLIDER 2 YAZI */}
-      <div
-        className="
-          absolute inset-0 
-          flex items-start justify-center 
-          text-center 
-          px-6 md:px-10
-          pointer-events-none 
-          z-[30] 
-          slider2-text
-          pt-[22svh] md:pt-[150px]   /* 🔥 Mobil uyum */
-        "
-      >
-        <p
-          className="
-            text-white 
-            text-base sm:text-lg md:text-2xl 
-            font-semibold 
-            leading-relaxed 
-            max-w-3xl 
-            slideDownReal
-            [text-shadow:0_0_10px_rgba(0,0,0,0.8),0_0_20px_rgba(0,0,0,0.6),0_3px_12px_rgba(0,0,0,0.7)]
-          "
-        >
-          Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz. <br />
-          Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
-        </p>
-      </div>
-
-      {/* SLIDER 2 (VIDEO) */}
-      <video
-        src="/slider2.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline        /* 🔥 iOS için şart */
-        className="
-          slider-fade slider2
-          absolute inset-0 
-          w-full h-full 
-          object-cover
-          brightness-[1.15] contrast-[1.2]
-        "
-      />
-    </section>
 
       {/* KARTLAR */}
       <section className="mt-32 max-w-6xl mx-auto px-6">
