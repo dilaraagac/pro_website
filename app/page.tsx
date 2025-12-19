@@ -54,48 +54,56 @@ export default function HomePage() {
   "
 />
 
-{/* ✅ SADECE SLIDER 2 YAZISI */}
-{/* ✅ SADECE SLIDER 2 YAZISI */}
+{/* ✅ SLIDER 2 YAZISI */}
 <div
   className="
     absolute inset-0
-    flex flex-col items-center justify-center
-    text-center
-    px-6 md:px-12
+    flex items-center justify-center
     z-30
     pointer-events-none
   "
 >
-  {/* ÜST SATIR */}
-  <p
+  {/* 🔥 ARKA PLAN PANEL */}
+  <div
     className="
-      text-black
-      text-xl sm:text-2xl md:text-4xl lg:text-5xl
-      font-extrabold
-      leading-tight
-      tracking-wide
-      whitespace-nowrap
-      slider2-text
+      bg-white/70
+      backdrop-blur-md
+      px-8 md:px-14
+      py-6 md:py-8
+      rounded-xl
+      shadow-2xl
+      text-center
     "
   >
-    Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
-  </p>
+    {/* ÜST SATIR */}
+    <p
+      className="
+        text-black
+        text-xl sm:text-2xl md:text-4xl lg:text-5xl
+        font-extrabold
+        tracking-wide
+        whitespace-nowrap
+        slider2-text
+      "
+    >
+      Yüzde yüz yerli üretimle, her parçayı titizlikle üretiyoruz.
+    </p>
 
-  {/* ALT SATIR */}
-  <p
-    className="
-      text-black
-      mt-2 md:mt-4
-      text-lg sm:text-xl md:text-3xl lg:text-4xl
-      font-semibold
-      leading-tight
-      tracking-wide
-      whitespace-nowrap
-      slider2-text
-    "
-  >
-    Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
-  </p>
+    {/* ALT SATIR */}
+    <p
+      className="
+        text-black
+        mt-2 md:mt-3
+        text-lg sm:text-xl md:text-3xl lg:text-4xl
+        font-semibold
+        tracking-wide
+        whitespace-nowrap
+        slider2-text
+      "
+    >
+      Kaliteden ödün vermeden, güvenli sürüşün temelini atıyoruz.
+    </p>
+  </div>
 </div>
 </section>
 
