@@ -68,7 +68,7 @@ export default function HomePage() {
   {/* ÜST SATIR */}
   <p
     className="
-      text-black
+      text-gray-900
       text-xl sm:text-2xl md:text-4xl lg:text-5xl
       font-extrabold
       tracking-wide
@@ -76,13 +76,13 @@ export default function HomePage() {
       whitespace-nowrap
       slider2-text
 
-      /* 🔥 BEYAZ STROKE + SHADOW */
+      /* 🔥 BEYAZ OUTLINE + YUMUŞAK GÖLGE */
       [text-shadow:
-        -2px_-2px_0_#fff,
-         2px_-2px_0_#fff,
-        -2px_ 2px_0_#fff,
-         2px_ 2px_0_#fff,
-         0_4px_10px_rgba(0,0,0,0.35)
+        -2px_-2px_0_rgba(255,255,255,0.9),
+         2px_-2px_0_rgba(255,255,255,0.9),
+        -2px_ 2px_0_rgba(255,255,255,0.9),
+         2px_ 2px_0_rgba(255,255,255,0.9),
+         0_6px_14px_rgba(0,0,0,0.35)
       ]
     "
   >
@@ -92,7 +92,7 @@ export default function HomePage() {
   {/* ALT SATIR */}
   <p
     className="
-      text-black
+      text-gray-800
       mt-2 md:mt-4
       text-lg sm:text-xl md:text-3xl lg:text-4xl
       font-semibold
@@ -102,11 +102,11 @@ export default function HomePage() {
       slider2-text
 
       [text-shadow:
-        -1.5px_-1.5px_0_#fff,
-         1.5px_-1.5px_0_#fff,
-        -1.5px_ 1.5px_0_#fff,
-         1.5px_ 1.5px_0_#fff,
-         0_3px_8px_rgba(0,0,0,0.3)
+        -1.5px_-1.5px_0_rgba(255,255,255,0.85),
+         1.5px_-1.5px_0_rgba(255,255,255,0.85),
+        -1.5px_ 1.5px_0_rgba(255,255,255,0.85),
+         1.5px_ 1.5px_0_rgba(255,255,255,0.85),
+         0_4px_10px_rgba(0,0,0,0.3)
       ]
     "
   >
