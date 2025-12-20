@@ -55,18 +55,30 @@ export default function IletisimPage() {
     <main className="min-h-screen bg-white text-white pt-0">
 
       {/* HERO SLIDER */}
-      <section className="relative h-[450px] md:h-[650px] lg:h-[800px] w-full overflow-hidden">
+    <section className="relative h-[450px] md:h-[650px] lg:h-[800px] w-full overflow-hidden">
   <img
     src="/slider6.png"
     className="absolute inset-0 w-full h-full object-cover brightness-[1.1]"
   />
+
+  {/* KARARTMA */}
   <div className="absolute inset-0 bg-black/10"></div>
 
-  {/* İLETİŞİM BAŞLIK */}
-  <div className="absolute top-4 right-4 md:top-10 md:right-12 z-20">
-    <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.9)]">
-      İLETİŞİM
-    </h1>
+  {/* DİKDÖRTGEN + YAZI */}
+  <div className="absolute top-6 right-6 md:top-10 md:right-12 z-20">
+    <div className="relative bg-black/35 backdrop-blur-sm px-10 py-6 rounded-sm">
+      
+      <h1 className="
+        text-4xl md:text-5xl lg:text-6xl
+        font-extrabold text-white
+        drop-shadow-[0_0_20px_rgba(255,255,255,0.9)]
+        translate-x-[-12px]   /* ← Sola */
+        translate-y-[8px]    /* ↓ Aşağı */
+      ">
+        İLETİŞİM
+      </h1>
+
+    </div>
   </div>
 </section>
 
