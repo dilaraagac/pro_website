@@ -25,16 +25,9 @@ export default function UrunlerPage() {
            src="/slider5.png"
           className="absolute inset-0 w-full h-full object-cover brightness-[1.1]"
         />
-
-  {/* Overlay */}
-  <div className="absolute inset-0 bg-black/10"></div>
-
-        <div className="absolute inset-0 flex items-center justify-center">
-          <h1 className="text-6xl font-extrabold text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.9)]">
-            ÜRÜNLER
-          </h1>
-        </div>
+  
       </section>
+      
 
       {/* ÜRÜNLER */}
 <section className="w-full py-20 bg-white mt-0">
