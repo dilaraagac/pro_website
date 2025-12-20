@@ -63,7 +63,7 @@ export default function IletisimPage() {
   <div className="absolute inset-0 bg-black/10"></div>
 
   {/* İLETİŞİM BAŞLIK */}
-  <div className="absolute top-6 right-6 md:top-10 md:right-12 z-20">
+  <div className="absolute top-4 right-4 md:top-10 md:right-12 z-20">
     <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.9)]">
       İLETİŞİM
     </h1>
