@@ -22,7 +22,7 @@ export default function UrunlerPage() {
 
   {/* SLIDER RESİMLERİ */}
   <img
-           src="/slider5.jpg"
+           src="/slider5.png"
           className="absolute inset-0 w-full h-full object-cover brightness-[1.1]"
         />
 
