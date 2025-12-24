@@ -20,46 +20,37 @@ export default function HomePage() {
  return (
   <main className="overflow-x-hidden">
 
-<section
-  className="
-    relative w-full
-    overflow-hidden
-    md:h-[calc(100vh-96px)]
-  "
->
-<img
-  src="/slider1.jpeg"
-  alt="Pro Brake Caliper Slider 1"
-  className="
-    w-full
-    h-auto
-    object-contain
+  <section className="relative w-full overflow-hidden">
 
-    md:absolute md:inset-0
-    md:w-full md:h-full
-    md:object-cover
+  {/* MOBİL – TEK GÖRSEL */}
+  <img
+    src="/slider1.jpeg"
+    alt="Pro Brake Caliper Mobile"
+    className="
+      block w-full h-auto object-contain
+      md:hidden
+    "
+  />
 
-    slider-fade slider1
-  "
-/>
+  {/* DESKTOP SLIDER */}
+  <div className="hidden md:block relative w-full h-[calc(100vh-96px)] overflow-hidden">
 
-<img
-  src="/slider2.png"
-  alt="Pro Brake Caliper Slider 2"
-  className="
-    w-full
-    h-auto
-    object-contain
+    <img
+      src="/slider1.jpeg"
+      alt="Pro Brake Caliper Slider 1"
+      className="slider-fade slider1"
+    />
 
-    md:absolute md:inset-0
-    md:w-full md:h-full
-    md:object-cover
+    <img
+      src="/slider2.png"
+      alt="Pro Brake Caliper Slider 2"
+      className="slider-fade slider2"
+    />
 
-    slider-fade slider2
-  "
-/>
+  </div>
 
- </section>
+</section>
+
 
 
       {/* KARTLAR */}
