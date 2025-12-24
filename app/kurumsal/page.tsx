@@ -44,16 +44,17 @@ export default function KurumsalPage() {
 <div className="absolute inset-0 flex items-center justify-center px-4">
   <h1
     className="
-      text-3xl sm:text-4xl md:text-5xl lg:text-6xl
-      font-extrabold text-white
+      font-extrabold text-white text-center tracking-wide
       drop-shadow-[0_0_20px_rgba(255,255,255,0.9)]
-      tracking-wide
-      text-center
     "
+    style={{
+      fontSize: "clamp(1.8rem, 6vw, 4rem)",
+    }}
   >
     KURUMSAL
   </h1>
 </div>
+
       </section>
 
       {/* SAYFA İÇERİĞİ */}
