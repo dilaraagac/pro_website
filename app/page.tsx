@@ -20,19 +20,34 @@ export default function HomePage() {
  return (
   <main className="overflow-x-hidden">
 
-  <section className="hero-slider">
+  <section className=" relative w-full overflow-hidden
+    h-[calc(100svh-96px)]
+    md:h-[calc(100vh-96px)]">
 
     <img
-      src="/slider1.jpeg"
-      alt="Pro Brake Caliper Slider 1"
-      className="slider-fade slider1"
-    />
+  src="/slider1.jpeg"
+  alt="Pro Brake Caliper Slider 1"
+  className="
+    absolute inset-0
+    w-full h-full
+    object-contain md:object-cover
+    bg-neutral-900
+    slider-fade slider1
+  "
+/>
 
-    <img
-      src="/slider2.png"
-      alt="Pro Brake Caliper Slider 2"
-      className="slider-fade slider2"
-    />
+<img
+  src="/slider2.png"
+  alt="Pro Brake Caliper Slider 2"
+  className="
+    absolute inset-0
+    w-full h-full
+    object-contain md:object-cover
+    bg-neutral-900
+    slider-fade slider2
+  "
+/>
+
 
   </section>
 
