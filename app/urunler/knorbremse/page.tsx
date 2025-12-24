@@ -49,21 +49,29 @@ export default function KnorBremsePage() {
 
   </div>
 
-  {/* Overlay */}
-  {/* Overlay */}
-<div className="absolute inset-0 bg-black/10"></div>
+  {/* OVERLAY */}
+<div className="absolute inset-0 bg-black/30"></div>
 
-{/* ORTALANMIŞ BAŞLIK */}
-<div className="absolute inset-0 flex items-center justify-center px-4">
+{/* ===== MOBİL YAZI ===== */}
+<div className="absolute inset-0 flex items-center justify-center md:hidden px-4">
   <h1
-    className="
-      text-3xl sm:text-4xl md:text-5xl lg:text-6xl
-      font-extrabold text-white
-      drop-shadow-[0_0_20px_rgba(255,255,255,0.9)]
-      tracking-wide
-      text-center
-    "
+    className="font-extrabold text-white text-center tracking-wide"
+    style={{
+      fontSize: "clamp(1.4rem, 5vw, 2.2rem)",
+    }}
   >
+    KNOR BREMSE
+  </h1>
+</div>
+
+{/* ===== DESKTOP YAZI ===== */}
+<div className="absolute inset-0 hidden md:flex items-center justify-center">
+  <h1 className="
+    text-6xl lg:text-7xl
+    font-extrabold text-white
+    drop-shadow-[0_0_20px_rgba(255,255,255,0.9)]
+    tracking-wide
+  ">
     KNOR BREMSE
   </h1>
 </div>
