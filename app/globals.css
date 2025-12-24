@@ -124,19 +124,22 @@ body {
 }
 
 /* ============================= */
-/* GOOGLE TRANSLATE FIXES        */
+/* GOOGLE TRANSLATE SAFE FIX     */
 /* ============================= */
 
-.goog-te-banner-frame,
-.goog-te-banner-frame.skiptranslate {
+/* Sadece üst banner’ı gizle */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-banner-frame {
   display: none !important;
 }
 
+/* skiptranslate’i DOM dışına ATMA */
 .skiptranslate {
-  position: absolute !important;
-  top: -9999px !important;
+  position: static !important;
+  top: auto !important;
 }
 
+/* Body’yi zorla sabitleme */
 body {
-  top: 0 !important;
+  top: auto !important;
 }
