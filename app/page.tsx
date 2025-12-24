@@ -20,24 +20,25 @@ export default function HomePage() {
  return (
   <main className="overflow-x-hidden">
 
-  <section
+<section
   className="
-    relative w-full overflow-hidden
-    aspect-[4/5]
-    sm:aspect-auto
-    sm:h-[calc(100vh-96px)]
+    relative w-full
+    overflow-hidden
+    md:h-[calc(100vh-96px)]
   "
 >
-
 <img
   src="/slider1.jpeg"
   alt="Pro Brake Caliper Slider 1"
   className="
-    absolute inset-0
-    w-full h-full
+    w-full
+    h-auto
     object-contain
-    sm:object-cover
-    bg-white
+
+    md:absolute md:inset-0
+    md:w-full md:h-full
+    md:object-cover
+
     slider-fade slider1
   "
 />
@@ -46,16 +47,19 @@ export default function HomePage() {
   src="/slider2.png"
   alt="Pro Brake Caliper Slider 2"
   className="
-    absolute inset-0
-    w-full h-full
+    w-full
+    h-auto
     object-contain
-    sm:object-cover
-    bg-white
+
+    md:absolute md:inset-0
+    md:w-full md:h-full
+    md:object-cover
+
     slider-fade slider2
   "
 />
 
-  </section>
+ </section>
 
 
       {/* KARTLAR */}
