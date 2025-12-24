@@ -54,13 +54,38 @@ export default function IletisimPage() {
   return (
     <main className="min-h-screen bg-white text-white pt-0">
 
-      {/* HERO SLIDER */}
-      <section className="relative h-[450px] md:h-[650px] lg:h-[800px] w-full overflow-hidden">
+  {/* HERO SLIDER */}
+<section className="relative w-full overflow-hidden">
+
+  {/* MOBİL GÖRSEL */}
   <img
     src="/slider6.png"
-    className="absolute inset-0 w-full h-full object-cover brightness-[1.1]"
+    alt="Pro Brake Caliper Hero"
+    className="
+      block w-full h-auto object-contain
+      md:hidden
+    "
   />
-  <div className="absolute inset-0 bg-black/10"></div>
+
+  {/* DESKTOP HERO */}
+  <div className="hidden md:block relative w-full h-[450px] lg:h-[650px] xl:h-[800px] overflow-hidden">
+
+    <img
+      src="/slider6.png"
+      alt="Pro Brake Caliper Hero"
+      className="
+        absolute inset-0
+        w-full h-full
+        object-cover
+        brightness-[1.1]
+      "
+    />
+
+    {/* OVERLAY (SADECE DESKTOP) */}
+    <div className="absolute inset-0 bg-black/10"></div>
+
+  </div>
+
 
   {/* İLETİŞİM YAZISI */}
   <h1

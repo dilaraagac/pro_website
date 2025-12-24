@@ -21,14 +21,34 @@ export default function MeritorPage() {
       
 
       {/* SLIDER + BAŞLIK */}
-     {/* HERO SLIDER */}
-<section className="relative h-[450px] md:h-[650px] lg:h-[800px] w-full overflow-hidden">
+   {/* ================= HERO SLIDER ================= */}
+<section className="relative w-full overflow-hidden">
 
-  {/* SLIDER RESİMLERİ */}
+  {/* MOBİL */}
   <img
-           src="/slider3.png"
-          className="absolute inset-0 w-full h-full object-cover brightness-[1.1]"
-        />
+    src="/slider3.png"
+    alt="Privacy Policy Slider"
+    className="
+      block w-full h-auto object-contain
+      md:hidden
+    "
+  />
+
+  {/* DESKTOP */}
+  <div className="hidden md:block relative w-full h-[450px] lg:h-[650px] xl:h-[800px] overflow-hidden">
+
+    <img
+      src="/slider3.png"
+      alt="Privacy Policy Slider"
+      className="
+        absolute inset-0
+        w-full h-full
+        object-cover
+        brightness-[1.1]
+      "
+    />
+
+  </div>
 
   {/* Overlay */}
   <div className="absolute inset-0 bg-black/10"></div>
