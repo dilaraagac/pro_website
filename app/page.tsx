@@ -25,14 +25,22 @@ export default function HomePage() {
   {/* SLIDER 1 */}
   <img
     src="/slider1.jpeg"
-    className="slider-fade slider1"
+    className="
+    absolute inset-0
+    w-full h-full
+    object-cover object-center
+    slider-fade slider1"
     alt="Pro Brake Caliper Slider 1"
   />
 
   {/* SLIDER 2 */}
   <img
     src="/slider2.png"
-    className="slider-fade slider2"
+    className="
+    absolute inset-0
+    w-full h-full
+    object-cover object-center
+    slider-fade slider2"
     alt="Pro Brake Caliper Slider 2"
   />
 
