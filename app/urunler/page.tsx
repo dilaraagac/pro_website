@@ -17,16 +17,36 @@ export default function UrunlerPage() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-200">
 
-      {/* HERO SLIDER */}
-<section className="relative h-[450px] md:h-[650px] lg:h-[800px] w-full overflow-hidden">
+    {/* HERO SLIDER */}
+<section className="relative w-full overflow-hidden">
 
-  {/* SLIDER RESİMLERİ */}
+  {/* MOBİL GÖRSEL */}
   <img
-           src="/slider5.png"
-          className="absolute inset-0 w-full h-full object-cover brightness-[1.1]"
-        />
-  
-      </section>
+    src="/slider5.png"
+    alt="Pro Brake Caliper Hero"
+    className="
+      block w-full h-auto object-contain
+      md:hidden
+    "
+  />
+
+  {/* DESKTOP HERO */}
+  <div className="hidden md:block relative w-full h-[450px] lg:h-[650px] xl:h-[800px] overflow-hidden">
+
+    <img
+      src="/slider5.png"
+      alt="Pro Brake Caliper Hero"
+      className="
+        absolute inset-0
+        w-full h-full
+        object-cover
+        brightness-[1.1]
+      "
+    />
+
+  </div>
+
+</section>
       
 
       {/* ÜRÜNLER */}
