@@ -18,33 +18,23 @@ export default function HomePage() {
 
 
  return (
-  <main className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-200">
+  <main className="overflow-x-hidden">
 
-  <section className="relative w-full h-screen overflow-hidden">
+  <section className="hero-slider">
 
-  {/* SLIDER 1 */}
-  <img
-    src="/slider1.jpeg"
-    className="
-    absolute inset-0
-    w-full h-full
-    object-cover object-center
-    slider-fade slider1"
-    alt="Pro Brake Caliper Slider 1"
-  />
+    <img
+      src="/slider1.jpeg"
+      alt="Pro Brake Caliper Slider 1"
+      className="slider-fade slider1"
+    />
 
-  {/* SLIDER 2 */}
-  <img
-    src="/slider2.png"
-    className="
-    absolute inset-0
-    w-full h-full
-    object-cover object-center
-    slider-fade slider2"
-    alt="Pro Brake Caliper Slider 2"
-  />
+    <img
+      src="/slider2.png"
+      alt="Pro Brake Caliper Slider 2"
+      className="slider-fade slider2"
+    />
 
-</section>
+  </section>
 
 
       {/* KARTLAR */}
