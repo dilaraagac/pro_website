@@ -54,56 +54,67 @@ export default function HomePage() {
 
 
       {/* KARTLAR */}
-      <section className="mt-32 max-w-6xl mx-auto px-6">
-       <h2 className="relative text-center text-3xl font-extrabold tracking-wide 
-               text-gray-900 drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]
-               w-fit mx-auto">
+{/* KARTLAR – BEYAZ ARKA PLAN */}
+<section className="bg-white py-24">
 
-  PRO BRAKE CALIPER OLARAK
+  <div className="max-w-6xl mx-auto px-6">
 
-  {/* KIRMIZI ALT ÇİZGİ */}
-  <span className="block mx-auto mt-2 h-[6px] rounded-full 
-                   bg-gradient-to-r from-red-500 to-red-700
-                   w-full">
-  </span>
-</h2>
+    <h2
+      className="
+        relative text-center text-3xl font-extrabold tracking-wide
+        text-gray-900
+        w-fit mx-auto
+      "
+    >
+      PRO BRAKE CALIPER OLARAK
 
+      {/* KIRMIZI ALT ÇİZGİ */}
+      <span
+        className="
+          block mx-auto mt-3 h-[6px] rounded-full
+          bg-gradient-to-r from-red-500 to-red-700
+          w-full
+        "
+      />
+    </h2>
 
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-          <div className="bg-white shadow-md rounded-xl p-8 text-center hover:shadow-xl transition-all duration-300">
-            <div className="text-red-500 text-5xl mb-4">🛠️</div>
-            <h3 className="text-xl font-semibold text-gray-800 mb-3">
-              Çözümlerimiz
-            </h3>
-            <p className="text-gray-600 leading-relaxed">
-              Ağır ticari araçlara özel mühendislik çözümleri geliştiriyoruz.
-            </p>
-          </div>
+      <div className="bg-white shadow-md rounded-xl p-8 text-center hover:shadow-xl transition-all duration-300">
+        <div className="text-red-500 text-5xl mb-4">🛠️</div>
+        <h3 className="text-xl font-semibold text-gray-800 mb-3">
+          Çözümlerimiz
+        </h3>
+        <p className="text-gray-600 leading-relaxed">
+          Ağır ticari araçlara özel mühendislik çözümleri geliştiriyoruz.
+        </p>
+      </div>
 
-          <div className="bg-white shadow-md rounded-xl p-8 text-center hover:shadow-xl transition-all duration-300">
-            <div className="text-red-500 text-5xl mb-4">⚙️</div>
-            <h3 className="text-xl font-semibold text-gray-800 mb-3">
-              Gelişim Süreçlerimiz
-            </h3>
-            <p className="text-gray-600 leading-relaxed">
-              Teknolojiye yatırım yaparak üretim süreçlerimizi sürekli
-              geliştiriyoruz.
-            </p>
-          </div>
+      <div className="bg-white shadow-md rounded-xl p-8 text-center hover:shadow-xl transition-all duration-300">
+        <div className="text-red-500 text-5xl mb-4">⚙️</div>
+        <h3 className="text-xl font-semibold text-gray-800 mb-3">
+          Gelişim Süreçlerimiz
+        </h3>
+        <p className="text-gray-600 leading-relaxed">
+          Teknolojiye yatırım yaparak üretim süreçlerimizi sürekli geliştiriyoruz.
+        </p>
+      </div>
 
-          <div className="bg-white shadow-md rounded-xl p-8 text-center hover:shadow-xl transition-all duration-300">
-            <div className="text-red-500 text-5xl mb-4">👥</div>
-            <h3 className="text-xl font-semibold text-gray-800 mb-3">
-              Başarımızın Sırrı
-            </h3>
-            <p className="text-gray-600 leading-relaxed">
-              Kalite, güven ve müşteri memnuniyetini her zaman ön planda
-              tutuyoruz.
-            </p>
-          </div>
-        </div>
-      </section>
+      <div className="bg-white shadow-md rounded-xl p-8 text-center hover:shadow-xl transition-all duration-300">
+        <div className="text-red-500 text-5xl mb-4">👥</div>
+        <h3 className="text-xl font-semibold text-gray-800 mb-3">
+          Başarımızın Sırrı
+        </h3>
+        <p className="text-gray-600 leading-relaxed">
+          Kalite, güven ve müşteri memnuniyetini her zaman ön planda tutuyoruz.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
 
 {/* 3D – PREMİUM KAMYON BÖLÜMÜ */}
 <section className="relative mt-32 w-full py-28 bg-[#0f0f0f] overflow-hidden">
