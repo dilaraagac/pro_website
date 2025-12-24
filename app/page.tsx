@@ -20,18 +20,24 @@ export default function HomePage() {
  return (
   <main className="overflow-x-hidden">
 
-  <section className=" relative w-full overflow-hidden
-    h-[calc(100svh-96px)]
-    md:h-[calc(100vh-96px)]">
+  <section
+  className="
+    relative w-full overflow-hidden
+    aspect-[4/5]
+    sm:aspect-auto
+    sm:h-[calc(100vh-96px)]
+  "
+>
 
-    <img
+<img
   src="/slider1.jpeg"
   alt="Pro Brake Caliper Slider 1"
   className="
     absolute inset-0
     w-full h-full
-    object-contain md:object-cover
-    bg-neutral-900
+    object-contain
+    sm:object-cover
+    bg-white
     slider-fade slider1
   "
 />
@@ -42,12 +48,12 @@ export default function HomePage() {
   className="
     absolute inset-0
     w-full h-full
-    object-contain md:object-cover
-    bg-neutral-900
+    object-contain
+    sm:object-cover
+    bg-white
     slider-fade slider2
   "
 />
-
 
   </section>
 
