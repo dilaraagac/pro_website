@@ -88,21 +88,25 @@ export default function IletisimPage() {
 
 
   {/* İLETİŞİM YAZISI */}
-  <h1
-    className="
-      absolute
-      top-24 md:top-32 lg:top-40     /* ↓ Daha aşağı */
-      right-16 md:right-24 lg:right-32 /* ← Daha sola */
-      text-4xl md:text-5xl lg:text-6xl
-      font-extrabold text-white
-      drop-shadow-[0_0_20px_rgba(255,255,255,0.9)]
-      z-20
-    "
-  >
-    İLETİŞİM
-  </h1>
-</section>
+<h1
+  className="
+    absolute z-20
+    top-16 right-6              /* 📱 Mobil */
+    sm:top-20 sm:right-10
+    md:top-32 md:right-24
+    lg:top-40 lg:right-32
 
+    text-2xl sm:text-3xl        /* 📱 Mobil küçültülmüş */
+    md:text-5xl lg:text-6xl
+
+    font-extrabold text-white
+    drop-shadow-[0_0_20px_rgba(255,255,255,0.9)]
+    tracking-wide
+  "
+>
+  İLETİŞİM
+</h1>
+</section>
 
 
       {/* 📌 BİZE ULAŞIN */}

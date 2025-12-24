@@ -32,16 +32,24 @@ export default function PrivacyPolicyPage() {
   </div>
 
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/10"></div>
+  {/* Overlay */}
+<div className="absolute inset-0 bg-black/10"></div>
 
-        {/* Orta Başlık */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white
-            drop-shadow-[0_0_20px_rgba(255,255,255,0.9)] tracking-wide">
-            GİZLİLİK
-          </h1>
-        </div>
+{/* ORTALANMIŞ BAŞLIK */}
+<div className="absolute inset-0 flex items-center justify-center px-4">
+  <h1
+    className="
+      text-3xl sm:text-4xl md:text-5xl lg:text-6xl
+      font-extrabold text-white
+      drop-shadow-[0_0_20px_rgba(255,255,255,0.9)]
+      tracking-wide
+      text-center
+    "
+  >
+    GİZLİLİK
+  </h1>
+</div>
+
       </section>
 
     {/* ================= CONTENT ================= */}
