@@ -31,20 +31,20 @@ export default function UrunlerPage() {
   />
 
   {/* DESKTOP HERO */}
-  <div className="hidden md:block relative w-full h-[450px] lg:h-[650px] xl:h-[800px] overflow-hidden">
+<div className="hidden md:block relative w-full h-[450px] lg:h-[650px] xl:h-[800px] overflow-hidden bg-gray-100">
 
-    <img
-      src="/slider5.jpeg"
-      alt="Pro Brake Caliper Hero"
-      className="
-        absolute inset-0
-        w-full h-full
-        object-cover
-        brightness-[1.1]
-      "
-    />
+  <img
+    src="/slider5.jpeg"
+    alt="Pro Brake Caliper Hero"
+    className="
+      absolute inset-0
+      w-full h-full
+      object-contain
+      brightness-[1.1]
+    "
+  />
 
-  </div>
+</div>
 
 </section>
       
