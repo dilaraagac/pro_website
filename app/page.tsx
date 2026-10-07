@@ -33,16 +33,8 @@ export default function HomePage() {
   />
 
   {/* DESKTOP SLIDER */}
-  <div
-  className="
-    hidden md:block
-    relative w-full
-    h-[500px]
-    lg:h-[600px]
-    overflow-hidden
-    bg-black
-  "
-  >
+<div className="hidden md:block relative w-full h-[calc(100vh-96px)] overflow-hidden bg-black">
+
   <img
     src="/slider1.jpeg"
     alt="Pro Brake Caliper Slider 1"
@@ -54,7 +46,8 @@ export default function HomePage() {
     alt="Pro Brake Caliper Slider 2"
     className="slider-fade slider2 w-full h-full object-contain"
   />
-  </div>
+
+</div>
 
 </section>
 
