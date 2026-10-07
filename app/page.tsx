@@ -33,7 +33,16 @@ export default function HomePage() {
   />
 
   {/* DESKTOP SLIDER */}
-  <div className="hidden md:block relative w-full h-[calc(100vh-96px)] overflow-hidden">
+  <div
+  className="
+    hidden md:block
+    relative w-full
+    h-[500px]
+    lg:h-[600px]
+    overflow-hidden
+    bg-black
+  "
+>
 
     <img
       src="/slider1.jpeg"
