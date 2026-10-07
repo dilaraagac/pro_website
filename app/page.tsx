@@ -24,7 +24,7 @@ export default function HomePage() {
 
   {/* MOBİL – TEK GÖRSEL */}
   <img
-    src="/slider1.jpeg"
+    src="/slider1.png"
     alt="Pro Brake Caliper Mobile"
     className="
       block w-full h-auto object-contain
@@ -36,7 +36,7 @@ export default function HomePage() {
 <div className="hidden md:block relative w-full h-[calc(100vh-96px)] overflow-hidden bg-black">
 
   <img
-    src="/slider1.jpeg"
+    src="/slider1.png"
     alt="Pro Brake Caliper Slider 1"
     className="slider-fade slider1 w-full h-full object-contain"
   />
