@@ -34,7 +34,7 @@ export default function UrunlerPage() {
   <div className="hidden md:block relative w-full h-[450px] lg:h-[650px] xl:h-[800px] overflow-hidden">
 
     <img
-      src="/slider5.png"
+      src="/slider5.jpeg"
       alt="Pro Brake Caliper Hero"
       className="
         absolute inset-0

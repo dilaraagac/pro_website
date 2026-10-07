@@ -40,7 +40,9 @@ export default function KurumsalPage() {
   {/* OVERLAY */}
 <div className="absolute inset-0 bg-black/30"></div>
 
+
 {/* ===== MOBİL YAZI ===== */}
+{/*
 <div className="absolute inset-0 flex items-center justify-center md:hidden px-4">
   <h1
     className="font-extrabold text-white text-center tracking-wide"
@@ -52,7 +54,6 @@ export default function KurumsalPage() {
   </h1>
 </div>
 
-{/* ===== DESKTOP YAZI ===== */}
 <div className="absolute inset-0 hidden md:flex items-center justify-center">
   <h1 className="
     text-6xl lg:text-7xl
@@ -63,7 +64,7 @@ export default function KurumsalPage() {
     KURUMSAL
   </h1>
 </div>
-
+*/}
 
       </section>
 
