@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import "../globals.css";
 import { Menu, X } from "lucide-react";
 
 export default function UrunlerPage() {

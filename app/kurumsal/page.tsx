@@ -24,7 +24,7 @@ export default function KurumsalPage() {
   <div className="hidden md:block relative w-full h-[450px] lg:h-[650px] xl:h-[800px] overflow-hidden">
 
     <img
-      src="/slider4.png"
+      src="/slider4.jpeg"
       alt="Pro Brake Caliper Hero"
       className="
         absolute inset-0
