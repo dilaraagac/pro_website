@@ -42,20 +42,18 @@ export default function HomePage() {
     overflow-hidden
     bg-black
   "
->
+  >
+  <img
+    src="/slider1.jpeg"
+    alt="Pro Brake Caliper Slider 1"
+    className="slider-fade slider1 w-full h-full object-contain"
+  />
 
-    <img
-      src="/slider1.jpeg"
-      alt="Pro Brake Caliper Slider 1"
-      className="slider-fade slider1"
-    />
-
-    <img
-      src="/slider2.jpeg"
-      alt="Pro Brake Caliper Slider 2"
-      className="slider-fade slider2"
-    />
-
+  <img
+    src="/slider2.jpeg"
+    alt="Pro Brake Caliper Slider 2"
+    className="slider-fade slider2 w-full h-full object-contain"
+  />
   </div>
 
 </section>
