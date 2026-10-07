@@ -42,7 +42,7 @@ export default function HomePage() {
     />
 
     <img
-      src="/slider2.png"
+      src="/slider2.jpeg"
       alt="Pro Brake Caliper Slider 2"
       className="slider-fade slider2"
     />

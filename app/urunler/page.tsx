@@ -22,7 +22,7 @@ export default function UrunlerPage() {
 
   {/* MOBİL GÖRSEL */}
   <img
-    src="/slider5.png"
+    src="/slider5.jpeg"
     alt="Pro Brake Caliper Hero"
     className="
       block w-full h-auto object-contain

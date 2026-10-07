@@ -12,7 +12,7 @@ export default function KurumsalPage() {
 
   {/* MOBİL */}
   <img
-    src="/slider4.png"
+    src="/slider4.jpeg"
     alt="Pro Brake Caliper Hero"
     className="
       block w-full h-auto object-contain
