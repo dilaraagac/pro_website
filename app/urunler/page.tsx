@@ -22,7 +22,7 @@ export default function UrunlerPage() {
 
   {/* MOBİL GÖRSEL */}
   <img
-    src="/slider5.jpeg"
+    src="/slider5.png"
     alt="Pro Brake Caliper Hero"
     className="
       block w-full h-auto object-contain
@@ -34,7 +34,7 @@ export default function UrunlerPage() {
 <div className="hidden md:block relative w-full h-[450px] lg:h-[650px] xl:h-[800px] overflow-hidden bg-gray-100">
 
   <img
-    src="/slider5.jpeg"
+    src="/slider5.png"
     alt="Pro Brake Caliper Hero"
     className="
       absolute inset-0
